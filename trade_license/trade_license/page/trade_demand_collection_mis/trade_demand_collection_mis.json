@@ -1,0 +1,32 @@
+{
+ "content": null,
+ "creation": "2025-04-02 20:06:11.550649",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 9,
+ "modified": "2026-01-20 18:19:41.403152",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "trade_demand_collection_mis",
+ "owner": "Administrator",
+ "page_name": "trade_demand_collection_mis",
+ "roles": [
+  {
+   "role": "Trade HOD"
+  },
+  {
+   "role": "Trade Admin"
+  },
+  {
+   "role": "Trade HOD - Chicken/Fish Vendor"
+  },
+  {
+   "role": "Trade Clerk"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Ward Wise Demand VS Collection Report"
+}

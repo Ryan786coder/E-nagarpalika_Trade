@@ -1,0 +1,121 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-01-09 15:27:11.876699",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "item_code",
+  "description",
+  "description_in_hindi",
+  "quantity",
+  "rate",
+  "ulb",
+  "ulb_name",
+  "column_break_qzfu",
+  "service_charge",
+  "service_amount",
+  "total_amount",
+  "price_per_unit"
+ ],
+ "fields": [
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_filter": 1,
+   "in_list_view": 1,
+   "label": "Item Code",
+   "options": "Trade Item Master"
+  },
+  {
+   "columns": 1,
+   "default": "1",
+   "fieldname": "quantity",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Quantity",
+   "precision": "2",
+   "read_only_depends_on": "eval:doc.price_per_unit==0"
+  },
+  {
+   "fieldname": "rate",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Rate",
+   "non_negative": 1,
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_qzfu",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Data",
+   "in_filter": 1,
+   "in_list_view": 1,
+   "label": "Description",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Total Amount",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "service_charge",
+   "fieldtype": "Currency",
+   "label": "Service Charge",
+   "precision": "2"
+  },
+  {
+   "fieldname": "service_amount",
+   "fieldtype": "Currency",
+   "label": "Service Amount"
+  },
+  {
+   "fieldname": "ulb",
+   "fieldtype": "Link",
+   "label": "ULB",
+   "options": "ULB"
+  },
+  {
+   "fetch_from": "ulb.ulb_name",
+   "fieldname": "ulb_name",
+   "fieldtype": "Data",
+   "label": "ULB Name"
+  },
+  {
+   "default": "0",
+   "fieldname": "price_per_unit",
+   "fieldtype": "Check",
+   "label": "Price Per Unit",
+   "read_only": 1
+  },
+  {
+   "fieldname": "description_in_hindi",
+   "fieldtype": "Data",
+   "in_filter": 1,
+   "in_list_view": 1,
+   "label": "Description in Hindi",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-11-05 16:03:58.603506",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "Trade Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

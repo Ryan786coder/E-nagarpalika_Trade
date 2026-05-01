@@ -1,0 +1,96 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "autoname": "field:firm_type_id",
+ "creation": "2024-11-07 15:38:02.662839",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "type_of_firm",
+  "firm_type_id",
+  "is_other_firm_type"
+ ],
+ "fields": [
+  {
+   "fieldname": "type_of_firm",
+   "fieldtype": "Data",
+   "label": "Type of firm"
+  },
+  {
+   "fieldname": "firm_type_id",
+   "fieldtype": "Data",
+   "label": "Firm Type ID",
+   "unique": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_other_firm_type",
+   "fieldtype": "Check",
+   "label": "Is Other Firm Type"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-05-20 18:46:12.667086",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "Type of firms",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade User",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade Clerk",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade Inspector",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade HOD",
+   "share": 1
+  }
+ ],
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "type_of_firm",
+ "translated_doctype": 1
+}

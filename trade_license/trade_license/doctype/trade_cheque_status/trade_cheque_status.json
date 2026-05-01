@@ -1,0 +1,163 @@
+{
+ "actions": [],
+ "autoname": "TrCQS-.######",
+ "creation": "2025-04-07 15:45:07.829532",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "search_criteria_section",
+  "cheque_reference_date",
+  "column_break_nulp",
+  "user_id",
+  "column_break_tghu",
+  "cheque_reference_number",
+  "column_break_qnsz",
+  "registration_number",
+  "section_break_hftm",
+  "column_break_vrbr",
+  "column_break_grcw",
+  "column_break_uyse",
+  "download_button",
+  "cheque_details_section",
+  "cheque_collection_details",
+  "section_break_html",
+  "column_break_hsbo",
+  "column_break_wdxt",
+  "column_break_jeor",
+  "button_html"
+ ],
+ "fields": [
+  {
+   "fieldname": "search_criteria_section",
+   "fieldtype": "Section Break",
+   "label": "Search Criteria"
+  },
+  {
+   "fieldname": "cheque_reference_date",
+   "fieldtype": "Data",
+   "label": "Cheque Collection Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_nulp",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "user_id",
+   "fieldtype": "Data",
+   "label": "User ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_tghu",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cheque_reference_number",
+   "fieldtype": "Data",
+   "label": "Cheque Number",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_qnsz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_hftm",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_vrbr",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_grcw",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_uyse",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "download_button",
+   "fieldtype": "HTML"
+  },
+  {
+   "fieldname": "cheque_details_section",
+   "fieldtype": "Section Break",
+   "label": "Cheque Details"
+  },
+  {
+   "depends_on": "eval:doc.cheque_collection_details && doc.cheque_collection_details.length > 0;",
+   "fieldname": "cheque_collection_details",
+   "fieldtype": "Table",
+   "options": "Trade Cheque Collection Details"
+  },
+  {
+   "depends_on": "eval:doc.__islocal;",
+   "fieldname": "section_break_html",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_hsbo",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_wdxt",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_jeor",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "button_html",
+   "fieldtype": "HTML"
+  },
+  {
+   "fieldname": "registration_number",
+   "fieldtype": "Link",
+   "label": "Trade Registration ID",
+   "options": "Trade License Master",
+   "read_only": 1
+  }
+ ],
+ "hide_toolbar": 1,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-02-26 12:12:04.493755",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "Trade Cheque Status",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade Clerk",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade Admin",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

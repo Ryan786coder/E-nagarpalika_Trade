@@ -1,0 +1,23 @@
+{
+ "content": null,
+ "creation": "2025-12-15 13:15:42.336229",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 0,
+ "modified": "2025-12-15 13:15:42.336229",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "trade-state-demand-c",
+ "owner": "Administrator",
+ "page_name": "trade-state-demand-c",
+ "roles": [
+  {
+   "role": "System Manager"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "State Demand vs Collection MIS Report"
+}

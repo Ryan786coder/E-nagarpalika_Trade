@@ -1,0 +1,41 @@
+{
+ "content": null,
+ "creation": "2025-04-07 16:47:33.806760",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 16,
+ "modified": "2026-01-13 16:00:58.200945",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "cashier-wise-collection-mis",
+ "owner": "Administrator",
+ "page_name": "cashier-wise-collection-mis",
+ "roles": [
+  {
+   "role": "Trade Admin"
+  },
+  {
+   "role": "Trade HOD"
+  },
+  {
+   "role": "Trade Clerk"
+  },
+  {
+   "role": "Trade Bill Collector - Indore"
+  },
+  {
+   "role": "Trade Clerk - Chicken/Fish Vendor"
+  },
+  {
+   "role": "Trade HOD - Chicken/Fish Vendor"
+  },
+  {
+   "role": "Trade Inspector - Chicken/Fish Vendor"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Cashier Wise Collection Report"
+}

@@ -1,0 +1,100 @@
+{
+ "actions": [],
+ "autoname": "TLP-.ulb.-.YY.-.####",
+ "creation": "2025-05-02 12:42:50.730400",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "ulb",
+  "column_break_ffsa",
+  "fiscal_year",
+  "column_break_hyei",
+  "penalty_account",
+  "section_break_ojgr",
+  "column_break_hsfp",
+  "column_break_hrxt",
+  "column_break_goxl",
+  "column_break_cnft",
+  "apply_penalty"
+ ],
+ "fields": [
+  {
+   "fieldname": "ulb",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "ULB",
+   "options": "ULB",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_ojgr",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_hsfp",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_hrxt",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_cnft",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "apply_penalty",
+   "fieldtype": "Button",
+   "label": "Apply Penalty"
+  },
+  {
+   "fieldname": "column_break_ffsa",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fiscal_year",
+   "fieldtype": "Link",
+   "label": "Fiscal Year",
+   "options": "Fiscal Year",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_hyei",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "penalty_account",
+   "fieldtype": "Link",
+   "label": "Penalty Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "column_break_goxl",
+   "fieldtype": "Column Break"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-02-26 12:58:28.716745",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "Trade Penalty on Item Price",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "Trade HOD",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,88 @@
+<html>
+<head>
+    <style>
+        
+        body {
+            font-family: "Noto Sans Devanagari", "Mangal", "Kalimati", "Lohit-Devanagari", Arial, sans-serif;
+        } 
+        @media print {
+            body {
+                font-family: "Noto Sans Devanagari", "Mangal", "Kalimati", "Lohit-Devanagari", Arial, sans-serif;
+                margin: 0;
+                padding: 20px;
+                font-size: 12px;
+            }
+            #header {
+                background: #D8BFD8;
+                padding: 10px;
+                text-align: center;
+                margin-bottom: 20px;
+                font-size: 24px;
+                border-radius: 5px;
+            }
+            .table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 20px;
+            }
+            .table th, .table td {
+                border: 1px solid #000;
+                text-align: center;
+                padding: 8px;
+                font-size: 12px;
+            }
+            .table th {
+                background-color: #f2f2f2;
+                font-weight: bold;
+            }
+        }
+      
+        .clearfix::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+    </style>
+</head>
+<body>
+    <p id="header">{{ report_title }}</p>
+    <div class="clearfix" style="margin-bottom:20px;">
+         
+        {% if title == "collection_summary" %}
+        <div  style="width:100%; float: left;">
+            <b>{{ _('Assessment Year : ') }} {{ assessment_year if assessment_year else 'None' }}
+        <br/>
+            <b>{{ _('Date Range : ') }} {{frappe.utils.formatdate(from_date, "dd-MM-yyyy")}} to {{frappe.utils.formatdate(to_date, "dd-MM-yyyy")}}
+        </div>
+        {% endif %}
+
+    {% if title == "collection_summary" %}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>{{ _('S.No') }}</th>
+                <th>{{ _('ULB Code') }}</th>
+                <th>{{ _('ULB Name') }}</th>
+                <th>{{ _('Total Demand') }}</th>
+                <th>{{ _('Total Collection') }}</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            {% for transaction in transactions %}
+            <tr>
+                <td>{% if loop.last %}{% else %}{{ loop.index }}{% endif %}</td>
+                <td>{{ transaction.ulb_code or '' }}</td>
+                <td>{{ transaction.ulb or '' }}</td>
+                <td>{{ "{:.2f}".format(transaction.demand or 0) }}</td>
+                <td>{{ "{:.2f}".format(transaction.collection or 0) }}</td>
+
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>  
+        </tbody>
+    </table>  
+    {% endif %}
+</body>
+</html>

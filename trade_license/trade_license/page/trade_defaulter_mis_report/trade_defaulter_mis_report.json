@@ -1,0 +1,32 @@
+{
+ "content": null,
+ "creation": "2025-04-11 13:29:50.065882",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 17,
+ "modified": "2026-01-20 18:27:10.651833",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "trade-defaulter-mis-report",
+ "owner": "Administrator",
+ "page_name": "trade-defaulter-mis-report",
+ "roles": [
+  {
+   "role": "Trade HOD"
+  },
+  {
+   "role": "Trade Admin"
+  },
+  {
+   "role": "Trade HOD - Chicken/Fish Vendor"
+  },
+  {
+   "role": "Trade Clerk"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Trade Defaulter MIS Report"
+}

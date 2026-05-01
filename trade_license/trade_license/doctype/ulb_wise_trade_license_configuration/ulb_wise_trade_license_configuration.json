@@ -1,0 +1,160 @@
+{
+ "actions": [],
+ "autoname": "field:ulb",
+ "creation": "2025-05-13 16:21:58.897485",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "ulb",
+  "ulb_name",
+  "penalty_config_tab",
+  "cheque_bounce_penalty_section",
+  "cheque_bounce_penalty",
+  "neft_bounce_penalty",
+  "rtgs_bounce_penalty",
+  "dd_bounce_penalty",
+  "attachment_config_tab",
+  "attachment_config",
+  "logo",
+  "katta_posting_tab",
+  "katta_enable",
+  "katta_details"
+ ],
+ "fields": [
+  {
+   "fieldname": "penalty_config_tab",
+   "fieldtype": "Tab Break",
+   "label": "Penalty Config"
+  },
+  {
+   "fieldname": "cheque_bounce_penalty_section",
+   "fieldtype": "Section Break",
+   "label": "Cheque Bounce Penalty"
+  },
+  {
+   "fieldname": "cheque_bounce_penalty",
+   "fieldtype": "Table",
+   "label": "Cheque Bounce Penalty",
+   "options": "Trade Cheque Bounce"
+  },
+  {
+   "fieldname": "ulb",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "ULB",
+   "options": "ULB",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fetch_from": "ulb.ulb_name",
+   "fieldname": "ulb_name",
+   "fieldtype": "Data",
+   "label": "ULB Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "logo",
+   "fieldtype": "Attach Image",
+   "label": "Logo image"
+  },
+  {
+   "fieldname": "attachment_config_tab",
+   "fieldtype": "Tab Break",
+   "label": "Attachment Config"
+  },
+  {
+   "fieldname": "attachment_config",
+   "fieldtype": "Table",
+   "label": "Attachment Config",
+   "options": "Document Mapping"
+  },
+  {
+   "fieldname": "katta_posting_tab",
+   "fieldtype": "Tab Break",
+   "label": "Katta Posting"
+  },
+  {
+   "default": "0",
+   "fieldname": "katta_enable",
+   "fieldtype": "Check",
+   "label": "Katta Enable"
+  },
+  {
+   "fieldname": "katta_details",
+   "fieldtype": "Table",
+   "label": "Katta Details",
+   "options": "Trade Katta Details"
+  },
+  {
+   "fieldname": "neft_bounce_penalty",
+   "fieldtype": "Table",
+   "label": "NEFT Bounce Penalty",
+   "options": "Trade NEFT Bounce"
+  },
+  {
+   "fieldname": "rtgs_bounce_penalty",
+   "fieldtype": "Table",
+   "label": "RTGS Bounce Penalty",
+   "options": "Trade RTGS Bounce"
+  },
+  {
+   "fieldname": "dd_bounce_penalty",
+   "fieldtype": "Table",
+   "label": "DD Bounce Penalty",
+   "options": "Trade DD Bounce"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-12-23 18:20:58.306303",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "ULB wise Trade License Configuration",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade Admin",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade Clerk",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade Inspector",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade HOD",
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

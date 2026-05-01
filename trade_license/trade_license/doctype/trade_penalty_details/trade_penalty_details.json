@@ -1,0 +1,75 @@
+{
+ "actions": [],
+ "creation": "2025-05-05 11:03:30.767679",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "fiscal_year",
+  "valid_from",
+  "valid_to",
+  "penalty_rule",
+  "percent",
+  "applicable_on"
+ ],
+ "fields": [
+  {
+   "columns": 2,
+   "fieldname": "fiscal_year",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Fiscal Year",
+   "options": "Fiscal Year"
+  },
+  {
+   "columns": 2,
+   "fieldname": "valid_from",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Valid From"
+  },
+  {
+   "columns": 2,
+   "fieldname": "valid_to",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Valid To"
+  },
+  {
+   "columns": 2,
+   "fieldname": "penalty_rule",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Penalty Rule",
+   "options": "Fixed Percentage\nCompound Percentage\nFixed Amount\nTEMPLATE BASED"
+  },
+  {
+   "columns": 1,
+   "fieldname": "percent",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Percent"
+  },
+  {
+   "columns": 1,
+   "default": "0",
+   "fieldname": "applicable_on",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Applicable ON",
+   "options": "IF\nFF\nF\nAR\nP\nPV\nG\nUC\nTEMPLATE BASED"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-05-09 16:00:48.162646",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "Trade Penalty Details",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

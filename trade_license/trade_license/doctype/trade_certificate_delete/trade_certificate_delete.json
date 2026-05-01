@@ -1,0 +1,134 @@
+{
+ "actions": [],
+ "creation": "2025-03-27 14:40:51.646349",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "owner_name",
+  "start_date",
+  "firm_address",
+  "ulb",
+  "ulb_name",
+  "column_break_lswv",
+  "registration_no",
+  "renewal_date",
+  "total_amount",
+  "certificate_no",
+  "section_break_aiid",
+  "reason",
+  "attachment",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "owner_name",
+   "fieldtype": "Data",
+   "label": "Owner name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Data",
+   "label": "Start Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "firm_address",
+   "fieldtype": "Data",
+   "label": "Firm Address",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_lswv",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "renewal_date",
+   "fieldtype": "Data",
+   "label": "Renewal Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_aiid",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Reason",
+   "reqd": 1
+  },
+  {
+   "fieldname": "attachment",
+   "fieldtype": "Attach",
+   "in_list_view": 1,
+   "label": "Attachment",
+   "reqd": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Data",
+   "label": "Description"
+  },
+  {
+   "fieldname": "registration_no",
+   "fieldtype": "Data",
+   "label": "Registration Number",
+   "read_only": 1
+  },
+  {
+   "fieldname": "certificate_no",
+   "fieldtype": "Data",
+   "label": "Certificate Number",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ulb",
+   "fieldtype": "Link",
+   "label": "ULB",
+   "options": "ULB",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "ulb.ulb_name",
+   "fieldname": "ulb_name",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "ULB Name",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "total_amount",
+   "fieldtype": "Currency",
+   "label": "Total Amount",
+   "precision": "2",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-04-30 10:48:41.229058",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "Trade Certificate Delete",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade HOD",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

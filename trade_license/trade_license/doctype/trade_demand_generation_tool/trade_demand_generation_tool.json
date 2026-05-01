@@ -1,0 +1,155 @@
+{
+ "actions": [],
+ "creation": "2025-03-24 15:52:18.996892",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "assessment_year",
+  "ward",
+  "zone",
+  "completed_registration_numbers",
+  "failed_registration_numbers",
+  "create_job",
+  "column_break_wxtw",
+  "ulb",
+  "trade_registration_number",
+  "exclude_trade_registration_number",
+  "start_renewal",
+  "success_count",
+  "failed_count",
+  "total_count",
+  "section_break_oiir",
+  "specific_demands",
+  "demand_selection"
+ ],
+ "fields": [
+  {
+   "fieldname": "assessment_year",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Assessment Year",
+   "options": "Fiscal Year",
+   "reqd": 1
+  },
+  {
+   "fieldname": "ulb",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "ULB",
+   "options": "ULB"
+  },
+  {
+   "fieldname": "column_break_wxtw",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "trade_registration_number",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Trade Registration Number",
+   "options": "Trade License Master"
+  },
+  {
+   "fieldname": "ward",
+   "fieldtype": "Link",
+   "label": "Ward",
+   "options": "Ward"
+  },
+  {
+   "fieldname": "zone",
+   "fieldtype": "Link",
+   "label": "Zone",
+   "options": "Zone"
+  },
+  {
+   "fieldname": "start_renewal",
+   "fieldtype": "Button",
+   "label": "Start Renewal"
+  },
+  {
+   "default": "0",
+   "fieldname": "create_job",
+   "fieldtype": "Check",
+   "label": "Create Job"
+  },
+  {
+   "description": "Must be a comma-separated for multiple licenses",
+   "fieldname": "exclude_trade_registration_number",
+   "fieldtype": "Long Text",
+   "label": "Exclude Trade Registration Number"
+  },
+  {
+   "fieldname": "failed_registration_numbers",
+   "fieldtype": "Long Text",
+   "label": "Failed Registration Numbers",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_oiir",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "specific_demands",
+   "fieldtype": "Check",
+   "label": "Specific Demands"
+  },
+  {
+   "depends_on": "eval:doc.specific_demands==1",
+   "fieldname": "demand_selection",
+   "fieldtype": "Link",
+   "label": "Demand Selection",
+   "options": "Trade Demand Type"
+  },
+  {
+   "fieldname": "completed_registration_numbers",
+   "fieldtype": "Long Text",
+   "label": "Completed Registration Numbers",
+   "read_only": 1
+  },
+  {
+   "fieldname": "success_count",
+   "fieldtype": "Data",
+   "label": "Success Count",
+   "read_only": 1
+  },
+  {
+   "fieldname": "failed_count",
+   "fieldtype": "Data",
+   "label": "Failed Count",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_count",
+   "fieldtype": "Data",
+   "label": "Total Count",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-02-20 15:05:49.907328",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "Trade Demand Generation Tool",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade Admin",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

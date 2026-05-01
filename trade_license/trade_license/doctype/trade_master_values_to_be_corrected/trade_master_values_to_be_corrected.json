@@ -1,0 +1,90 @@
+{
+ "actions": [],
+ "creation": "2025-05-22 12:26:20.193662",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "ulb_city_code",
+  "trade_registration_number",
+  "trade_child_table_number",
+  "reference_doctype",
+  "column_break_fpgq",
+  "field_name",
+  "current_value",
+  "new_value",
+  "trade_child_table_record_deleted"
+ ],
+ "fields": [
+  {
+   "fieldname": "ulb_city_code",
+   "fieldtype": "Link",
+   "label": "ULB City Code",
+   "options": "ULB"
+  },
+  {
+   "fieldname": "trade_registration_number",
+   "fieldtype": "Data",
+   "label": "Trade Registration Number"
+  },
+  {
+   "fieldname": "trade_child_table_number",
+   "fieldtype": "Data",
+   "label": "Trade Child Table Number"
+  },
+  {
+   "fieldname": "column_break_fpgq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "field_name",
+   "fieldtype": "Data",
+   "label": "Field Name"
+  },
+  {
+   "fieldname": "current_value",
+   "fieldtype": "Data",
+   "label": "Current Value"
+  },
+  {
+   "fieldname": "new_value",
+   "fieldtype": "Data",
+   "label": "New Value"
+  },
+  {
+   "default": "0",
+   "fieldname": "trade_child_table_record_deleted",
+   "fieldtype": "Check",
+   "label": "Trade Child Table Record Deleted"
+  },
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Select",
+   "label": "Reference Doctype",
+   "options": "Trade License Master"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-05-22 16:51:51.060586",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "Trade Master Values To Be Corrected",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade Admin",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

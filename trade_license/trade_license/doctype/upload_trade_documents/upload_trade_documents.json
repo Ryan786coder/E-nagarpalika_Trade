@@ -1,0 +1,108 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-01-08 11:46:18.972439",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "government_ids_section",
+  "gov_id",
+  "documents",
+  "column_break_fjns",
+  "mandatory",
+  "id_number",
+  "is_img",
+  "column_break_gkvh",
+  "attachment",
+  "action",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "fieldname": "government_ids_section",
+   "fieldtype": "Section Break",
+   "label": "Government IDs"
+  },
+  {
+   "columns": 2,
+   "fieldname": "gov_id",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "in_list_view": 1,
+   "label": "Document",
+   "options": "Uploadable Documents",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_fjns",
+   "fieldtype": "Column Break",
+   "hidden": 1
+  },
+  {
+   "fieldname": "id_number",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "in_list_view": 1,
+   "label": "ID Number"
+  },
+  {
+   "fieldname": "column_break_gkvh",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 1,
+   "fieldname": "attachment",
+   "fieldtype": "Attach",
+   "in_list_view": 1,
+   "label": "Attachment"
+  },
+  {
+   "default": "0",
+   "fieldname": "mandatory",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "in_list_view": 1,
+   "label": "Mandatory",
+   "read_only": 1
+  },
+  {
+   "fieldname": "documents",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Documents",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_img",
+   "fieldtype": "Check",
+   "label": "Is Image",
+   "read_only": 1
+  },
+  {
+   "default": "Pending",
+   "fieldname": "action",
+   "fieldtype": "Select",
+   "label": "Action",
+   "options": "Pending\nApproved\nRejected"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-09-17 15:28:40.443526",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "Upload Trade Documents",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

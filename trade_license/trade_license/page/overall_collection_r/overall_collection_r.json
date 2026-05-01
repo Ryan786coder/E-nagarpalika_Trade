@@ -1,0 +1,32 @@
+{
+ "content": null,
+ "creation": "2025-09-03 12:24:41.065066",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 9,
+ "modified": "2026-01-20 18:28:54.576217",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "overall-collection-r",
+ "owner": "Administrator",
+ "page_name": "overall-collection-r",
+ "roles": [
+  {
+   "role": "Trade HOD"
+  },
+  {
+   "role": "Trade Admin"
+  },
+  {
+   "role": "Trade HOD - Chicken/Fish Vendor"
+  },
+  {
+   "role": "Trade Clerk"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Overall Collection Report"
+}

@@ -1,0 +1,209 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "T-F.########",
+ "creation": "2025-01-18 11:28:13.985194",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "license_details_section",
+  "ulb",
+  "applicant_name",
+  "column_break_lbgd",
+  "trade_license",
+  "firm_name",
+  "column_break_xjec",
+  "mobile_number",
+  "section_break_onvm",
+  "remark",
+  "column_break_vvfi",
+  "address",
+  "freeze_details_section",
+  "column_break_revg",
+  "attachment",
+  "other_attachment",
+  "column_break_bdai",
+  "freeze_status",
+  "section_break_zbrw",
+  "column_break_vbbs",
+  "column_break_eqlc",
+  "column_break_ttyj",
+  "column_break_vkfn",
+  "permanent_freeze",
+  "column_break_pmut",
+  "temporary_freeze",
+  "column_break_gjvj",
+  "unfreeze"
+ ],
+ "fields": [
+  {
+   "fieldname": "license_details_section",
+   "fieldtype": "Section Break",
+   "label": "License Details"
+  },
+  {
+   "fieldname": "ulb",
+   "fieldtype": "Link",
+   "label": "ULB",
+   "options": "ULB",
+   "read_only": 1
+  },
+  {
+   "fieldname": "trade_license",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Trade License",
+   "read_only": 1
+  },
+  {
+   "fieldname": "freeze_details_section",
+   "fieldtype": "Section Break",
+   "label": "Freeze Details"
+  },
+  {
+   "fieldname": "freeze_status",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "in_list_view": 1,
+   "label": "Freeze Status",
+   "options": "\nTemporary Freeze\nPermanent Freeze\nActive",
+   "read_only": 1
+  },
+  {
+   "fieldname": "attachment",
+   "fieldtype": "Attach",
+   "label": "Attachment",
+   "reqd": 1
+  },
+  {
+   "fieldname": "applicant_name",
+   "fieldtype": "Data",
+   "label": "Applicant Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_lbgd",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "Address",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_xjec",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mobile_number",
+   "fieldtype": "Data",
+   "label": "Mobile Number",
+   "read_only": 1
+  },
+  {
+   "fieldname": "firm_name",
+   "fieldtype": "Data",
+   "label": "Firm Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_revg",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "other_attachment",
+   "fieldtype": "Attach",
+   "label": "Other Attachment"
+  },
+  {
+   "fieldname": "section_break_zbrw",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_vbbs",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_eqlc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_ttyj",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_vkfn",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.freeze_status == \"Temporary Freeze\" || doc.freeze_status == \"Unfreeze\"  || doc.freeze_status == \"Active\"",
+   "fieldname": "permanent_freeze",
+   "fieldtype": "Button",
+   "label": "Permanent Freeze"
+  },
+  {
+   "fieldname": "column_break_pmut",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.freeze_status == \"Permanent Freeze\" || doc.freeze_status == \"Unfreeze\"  || doc.freeze_status == \"Active\"",
+   "fieldname": "temporary_freeze",
+   "fieldtype": "Button",
+   "label": "Temporary Freeze"
+  },
+  {
+   "fieldname": "column_break_gjvj",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.freeze_status == \"Temporary Freeze\" || doc.freeze_status == \"Permanent Freeze\"",
+   "fieldname": "unfreeze",
+   "fieldtype": "Button",
+   "label": "Unfreeze"
+  },
+  {
+   "fieldname": "column_break_bdai",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_onvm",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "remark",
+   "fieldtype": "Small Text",
+   "label": "Remark",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_vvfi",
+   "fieldtype": "Column Break"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-03-31 15:20:44.577078",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "Trade Freeze",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

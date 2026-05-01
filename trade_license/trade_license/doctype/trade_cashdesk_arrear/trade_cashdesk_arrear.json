@@ -1,0 +1,60 @@
+{
+ "actions": [],
+ "creation": "2025-03-25 15:11:46.532379",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "assessment_year",
+  "demand_name",
+  "demand_type",
+  "demand_amount"
+ ],
+ "fields": [
+  {
+   "fieldname": "assessment_year",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Assessment Year",
+   "options": "Fiscal Year",
+   "read_only": 1
+  },
+  {
+   "fieldname": "demand_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Demand Type",
+   "options": "Trade Demand Type",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "demand_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Demand Amount",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "demand_type.description",
+   "fieldname": "demand_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Demand Name ",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-03-12 12:01:48.650397",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "Trade Cashdesk Arrear",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

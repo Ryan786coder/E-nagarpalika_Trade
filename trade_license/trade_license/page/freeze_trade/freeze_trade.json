@@ -1,0 +1,23 @@
+{
+ "content": null,
+ "creation": "2024-11-08 16:00:34.972625",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 0,
+ "modified": "2025-03-19 11:34:04.499645",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "freeze-trade",
+ "owner": "Administrator",
+ "page_name": "freeze-trade",
+ "roles": [
+  {
+   "role": "Trade HOD"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "freeze-trade"
+}

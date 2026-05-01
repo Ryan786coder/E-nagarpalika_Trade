@@ -1,0 +1,23 @@
+{
+ "content": null,
+ "creation": "2025-12-10 19:20:18.454794",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 0,
+ "modified": "2025-12-10 19:20:18.454794",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "ulb-wise-application",
+ "owner": "Administrator",
+ "page_name": "ulb-wise-application",
+ "roles": [
+  {
+   "role": "System Manager"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "ULB Wise Application Summary"
+}

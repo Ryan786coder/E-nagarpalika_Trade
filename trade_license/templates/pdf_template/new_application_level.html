@@ -1,0 +1,99 @@
+<html>
+<head>
+    <style>
+        @media print {
+            body {
+                font-family: Arial, sans-serif;
+                margin: 0;
+                padding: 20px;
+                font-size: 12px;
+            }
+            #header {
+                background: #D8BFD8;
+                padding: 10px;
+                text-align: center;
+                margin-bottom: 20px;
+                font-size: 20px;
+                border-radius: 5px;
+            }
+            .table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 20px;
+            }
+            .table th, .table td {
+                border: 1px solid #000;
+                text-align: center;
+                padding: 8px;
+                font-size: 12px;
+            }
+            .table th {
+                background-color: #f2f2f2;
+                font-weight: bold;
+            }
+        }
+        .clearfix::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+        .ledger-header {
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .logo-cell img {
+            max-width: 60px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <table style="width: 100%;">
+        <tr>
+            <th colspan="2" class="ledger-header">
+                <div class="logo-cell">
+                    <img src="{{ulb_logo}}" alt="{{ _('Logo') }}">
+                </div>
+            </th>
+        </tr>
+        <tr>
+            <td style="text-align: center; font-size: 24px; font-weight: bold;">
+                {{ _("{0} : {1}").format(ulb, ulb_name) }}
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align: center;">
+                {{ _("MIS Report from {0} to {1}").format(from_date, to_date) }}
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align: right; font-size: 10px;">
+                {{ _("Date and time {0}").format(date_time) }}
+            </td>
+        </tr>
+    </table>
+
+    <p id="header">{{ report_title }}</p>
+    <div class="table">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>{{ _('Status') }}</th>
+                    <th>{{ _('Count') }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for transaction in transactions %}
+                <tr>
+                    <td>{{ transaction.status }}</td>
+                    <td>{{ transaction.count }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

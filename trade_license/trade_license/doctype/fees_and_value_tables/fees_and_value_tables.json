@@ -1,0 +1,72 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2024-12-12 15:44:44.712136",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "year",
+  "fees",
+  "penalty",
+  "gst_service_taxother_tax",
+  "credit_amount",
+  "total"
+ ],
+ "fields": [
+  {
+   "fieldname": "year",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Year",
+   "options": "Fiscal Year"
+  },
+  {
+   "fieldname": "penalty",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Penalty"
+  },
+  {
+   "fieldname": "gst_service_taxother_tax",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "GST service tax/other tax",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "credit_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Credit Amount"
+  },
+  {
+   "fieldname": "total",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Total",
+   "non_negative": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "fees",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Fees",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-02-26 14:47:20.531163",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "fees and value tables",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

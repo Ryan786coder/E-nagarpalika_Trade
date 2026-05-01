@@ -1,0 +1,72 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2024-12-31 13:52:19.471591",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "user_id",
+  "action_by",
+  "remark",
+  "updated_date",
+  "status",
+  "attachment",
+  "file_description"
+ ],
+ "fields": [
+  {
+   "fetch_from": "user.username",
+   "fieldname": "action_by",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Action By"
+  },
+  {
+   "fieldname": "remark",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Remark"
+  },
+  {
+   "fieldname": "updated_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Updated Date"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Status"
+  },
+  {
+   "fieldname": "file_description",
+   "fieldtype": "Data",
+   "label": "File Description"
+  },
+  {
+   "fieldname": "attachment",
+   "fieldtype": "Attach",
+   "in_list_view": 1,
+   "label": "Attachment"
+  },
+  {
+   "fieldname": "user_id",
+   "fieldtype": "Data",
+   "label": "User"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-07-04 15:29:52.787282",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "Trade Application Status",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

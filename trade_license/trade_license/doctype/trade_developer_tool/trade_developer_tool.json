@@ -1,0 +1,120 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-06-12 19:52:02.775854",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "bulk_upload",
+  "ulb",
+  "column_break_mqng",
+  "assessment_year",
+  "section_break_nbnx",
+  "trade_id_input",
+  "successful_trade_id",
+  "column_break_whcf",
+  "failed_trade_id",
+  "section_break_dwdg",
+  "trade_license_no",
+  "column_break_aayt",
+  "receipt_no"
+ ],
+ "fields": [
+  {
+   "fieldname": "trade_license_no",
+   "fieldtype": "Link",
+   "label": "Trade License No",
+   "options": "Trade License Master"
+  },
+  {
+   "fieldname": "assessment_year",
+   "fieldtype": "Link",
+   "label": "Assessment Year",
+   "options": "Fiscal Year"
+  },
+  {
+   "fieldname": "column_break_aayt",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "receipt_no",
+   "fieldtype": "Data",
+   "label": "Receipt No",
+   "mandatory_depends_on": "eval:doc.bulk_upload==0"
+  },
+  {
+   "default": "0",
+   "fieldname": "bulk_upload",
+   "fieldtype": "Check",
+   "label": "Bulk Upload"
+  },
+  {
+   "depends_on": "eval:doc.bulk_upload == 1",
+   "fieldname": "ulb",
+   "fieldtype": "Link",
+   "label": "ULB",
+   "options": "ULB"
+  },
+  {
+   "fieldname": "column_break_mqng",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_nbnx",
+   "fieldtype": "Section Break"
+  },
+  {
+   "depends_on": "eval:doc.bulk_upload == 1",
+   "fieldname": "successful_trade_id",
+   "fieldtype": "Long Text",
+   "label": "Successful Trade ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_whcf",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.bulk_upload == 1",
+   "fieldname": "failed_trade_id",
+   "fieldtype": "Long Text",
+   "label": "Failed Trade ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_dwdg",
+   "fieldtype": "Section Break"
+  },
+  {
+   "depends_on": "eval:doc.bulk_upload == 1",
+   "description": "If no data is found, certificates for all Trade License Numbers for the specified ULB will be updated.",
+   "fieldname": "trade_id_input",
+   "fieldtype": "Small Text",
+   "label": "Trade ID Input"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-09-26 18:44:02.023776",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "Trade Developer Tool",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

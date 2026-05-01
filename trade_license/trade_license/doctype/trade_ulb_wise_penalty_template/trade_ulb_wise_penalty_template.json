@@ -1,0 +1,78 @@
+{
+ "actions": [],
+ "autoname": "field:trade_penalty_template",
+ "creation": "2025-05-09 13:25:26.306086",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "ulb",
+  "trade_penalty_template",
+  "column_break_drlv",
+  "ulb_name",
+  "section_break_otvj",
+  "trade_tax_penalty_component"
+ ],
+ "fields": [
+  {
+   "fieldname": "ulb",
+   "fieldtype": "Link",
+   "label": "ULB",
+   "options": "ULB",
+   "unique": 1
+  },
+  {
+   "fetch_from": "ulb.ulb_name",
+   "fieldname": "ulb_name",
+   "fieldtype": "Data",
+   "label": "ULB Name"
+  },
+  {
+   "fieldname": "section_break_otvj",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "trade_tax_penalty_component",
+   "fieldtype": "Table",
+   "label": "Trade Tax Penalty Component",
+   "options": "Trade Tax Penalty Component"
+  },
+  {
+   "fieldname": "column_break_drlv",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "ulb.ulb_code",
+   "fieldname": "trade_penalty_template",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Trade Penalty Template",
+   "read_only": 1,
+   "unique": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-05-09 15:10:08.247936",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "Trade ULB Wise Penalty Template",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade HOD",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

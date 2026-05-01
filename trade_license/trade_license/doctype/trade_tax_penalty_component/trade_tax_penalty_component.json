@@ -1,0 +1,40 @@
+{
+ "actions": [],
+ "creation": "2025-05-09 14:58:19.899902",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "trdae_tax_penalty_component",
+  "trade_tax__description_penalty"
+ ],
+ "fields": [
+  {
+   "fieldname": "trdae_tax_penalty_component",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Trdae Tax Penalty Component",
+   "options": "Trade Demand Type"
+  },
+  {
+   "fetch_from": "trdae_tax_penalty_component.description",
+   "fieldname": "trade_tax__description_penalty",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Trade Tax  Description Penalty",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-05-09 15:05:26.729772",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "Trade Tax Penalty Component",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

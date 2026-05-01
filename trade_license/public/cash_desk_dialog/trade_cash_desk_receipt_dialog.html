@@ -1,0 +1,128 @@
+
+<style>
+    .billing_container {
+       width: 100%;
+       max-width: 981px;
+       background: white;
+       padding: 20px;
+       border-radius: 8px;
+       box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+       position: relative;
+   }
+   
+   .table_container {
+       max-height: 400px;
+       overflow-y: auto;
+       margin-bottom: 20px;
+   }
+   
+   table {
+       width: 100%;
+       border-collapse: collapse;
+       position: relative;
+   }
+   
+   table thead {
+       position: sticky;
+       top: 0;
+       background-color: #e3f2fd;
+       z-index: 1;
+   }
+   
+   table th, table td {
+       padding: 10px;
+       text-align: left;
+       border-bottom: 1px solid #ddd;
+       word-wrap: break-word; /* Ensures text wraps within cells */
+   }
+   
+   table th {
+       background-color: #f5f5f5;
+   }
+   
+   table td {
+       vertical-align: middle; /* Aligns text in the middle */
+   }
+   
+   .table_container th:nth-child(1), 
+   .table_container td:nth-child(1) {
+       width: 5%; /* Reduced Select column width */
+       text-align: center;
+   }
+   
+   .table_container th:nth-child(2), 
+   .table_container td:nth-child(2) {
+       width: 18%; /* Reduced Receipt ID column width */
+   }
+   
+   .table_container th:nth-child(3), 
+   .table_container td:nth-child(3) {
+       width: 18%; /* Reduced Consumer ID column width */
+   }
+   
+   .table_container th:nth-child(4), 
+   .table_container td:nth-child(4) {
+       width: 20%; /* Reduced Date column width */
+   }
+   
+   .table_container th:nth-child(5), 
+   .table_container td:nth-child(5) {
+       width: 20%; /* Increased Amount column width */
+       text-align: right;
+   }
+   
+   .buttons {
+       position: sticky;
+       bottom: 0;
+       background: white;
+       padding: 10px;
+       display: flex;
+       justify-content: flex-end;
+       gap: 10px;
+       border-top: 1px solid #ddd;
+   }
+   
+   .receipt_btn {
+       padding: 10px 20px;
+       border: none;
+       border-radius: 4px;
+       background-color: #007bff; /* Blue color */
+       color: white;
+       cursor: pointer;
+   }
+   
+   .receipt_btn:hover {
+       background-color: #0056b3;
+   }
+   
+   .modal-dialog {
+       max-width: 630px;
+       margin: 1.75rem auto;
+   }
+   
+   
+        </style>
+       <div class="billing_container">
+           <div class="table_container">
+               <table>
+                   <thead>
+                       <tr>
+                           <th>Select</th>
+                           <th>Receipt ID</th>
+                           <th>Consumer ID</th>
+                           <th>Date</th>
+                           <th>Amount</th>
+                       </tr>
+                   </thead>
+                   <tbody id="billing_table_body">
+                       <!-- Rows will be inserted dynamically here -->
+                   </tbody>
+               </table>
+           </div>
+           <div class="buttons">
+               <button class="receipt_btn download_english">Download in English</button>
+               <button class="receipt_btn download_hindi">Download in Hindi</button>
+               <button class="receipt_btn cancel">Cancel</button>
+           </div>
+       </div>
+   

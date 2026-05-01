@@ -1,0 +1,26 @@
+{
+ "content": null,
+ "creation": "2025-02-05 19:00:07.188260",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 18,
+ "modified": "2025-05-27 14:27:37.073874",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "trade_certificate",
+ "owner": "Administrator",
+ "page_name": "trade_certificate",
+ "roles": [
+  {
+   "role": "Trade Clerk"
+  },
+  {
+   "role": "Trade Admin"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Trade license  certificate download "
+}

@@ -1,0 +1,100 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-12-10 16:01:39.299108",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "ulb_list",
+  "column_break_eaxv",
+  "assessment_year",
+  "section_break_yifp",
+  "column_break_zsnl",
+  "column_break_kaen",
+  "column_break_gebd",
+  "column_break_jbxf",
+  "generate"
+ ],
+ "fields": [
+  {
+   "fieldname": "ulb_list",
+   "fieldtype": "Table",
+   "label": "ULB List",
+   "options": "Trade ULB List Child Table",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_eaxv",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "assessment_year",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Assessment Year",
+   "options": "Fiscal Year",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_yifp",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_zsnl",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_kaen",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_gebd",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_jbxf",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "generate",
+   "fieldtype": "Button",
+   "label": "Generate"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-12-10 16:15:54.865202",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "Trade All ULBs Demand Generation Tool",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade Admin",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

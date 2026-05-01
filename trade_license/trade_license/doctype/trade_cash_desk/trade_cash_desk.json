@@ -1,0 +1,760 @@
+{
+ "actions": [],
+ "autoname": "TLCD.ulb.-.YY.-.#######",
+ "creation": "2025-01-22 12:37:11.154043",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "buttons",
+  "owner_details_section",
+  "ulb",
+  "consumer_number",
+  "application_no",
+  "consumer_name",
+  "mobile_number",
+  "email_id",
+  "column_break_fyxu",
+  "assessment_year",
+  "firm_name",
+  "firm_type",
+  "other_firm_type",
+  "consumer_address",
+  "update_mobile_number",
+  "trade_item_details_section",
+  "trade_item",
+  "section_break_vybu",
+  "cashdesk_demands",
+  "current_year_amount",
+  "section_break_gsox",
+  "arrear_details",
+  "section_break_wbgk",
+  "arrear_amount",
+  "column_break_kgsd",
+  "advance_amount",
+  "column_break_mmja",
+  "total_payable",
+  "mode_of_payment_section",
+  "payment_mode",
+  "katta_posting",
+  "section_break_vcig",
+  "katta_collection_user",
+  "column_break_udrq",
+  "katta_book_no",
+  "column_break_kixz",
+  "katta_receipt_no",
+  "column_break_grao",
+  "katta_receipt_date",
+  "cheque_details_section",
+  "cheque_issue_date",
+  "column_break_zubm",
+  "cheque_number",
+  "column_break_ejzl",
+  "account_holder_name",
+  "column_break_qhjq",
+  "bank_name",
+  "neft_details_section",
+  "neft_payment_details",
+  "column_break_zbda",
+  "neft_ref_number",
+  "column_break_wiqk",
+  "neft_account_holder_name",
+  "column_break_kclp",
+  "neft_bank_name",
+  "rtgs_details_section",
+  "rtgs_payment_details",
+  "column_break_kicn",
+  "rtgs_ref_number",
+  "column_break_cvqz",
+  "rtgs_account_holder_name",
+  "column_break_yufn",
+  "rtgs_bank_name",
+  "dd_details_section",
+  "dd_number",
+  "dd_branch",
+  "column_break_zasw",
+  "dd_date",
+  "dd_applicant_name",
+  "column_break_nuwd",
+  "dd_payee_name",
+  "column_break_xpnq",
+  "dd_bank",
+  "pos_details",
+  "pos_reference_number",
+  "column_break_xung",
+  "organization_name",
+  "column_break_mgsh",
+  "transaction_date",
+  "column_break_xfkj",
+  "last_4_digits_of_card",
+  "upi_transaction_details_section",
+  "epay_transaction_number",
+  "epay_mobile_number",
+  "column_break_ujbp",
+  "epay_bank_name",
+  "column_break_ocnf",
+  "epay_bank_date",
+  "column_break_farx",
+  "organisation_name",
+  "section_break_xeks",
+  "payment_status",
+  "remark",
+  "column_break_itie",
+  "mode_of_collection",
+  "enp_payment_gateway",
+  "pos_collection_type",
+  "section_break_psou",
+  "column_break_djck",
+  "column_break_sqkh",
+  "column_break_jbmg",
+  "column_break_pnje",
+  "column_break_zeth",
+  "column_break_zsmn",
+  "payment"
+ ],
+ "fields": [
+  {
+   "fieldname": "owner_details_section",
+   "fieldtype": "Section Break",
+   "label": "Owner Details"
+  },
+  {
+   "fieldname": "application_no",
+   "fieldtype": "Link",
+   "label": "Application No",
+   "options": "Trade License Application",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_fyxu",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "firm_name",
+   "fieldtype": "Data",
+   "label": "Firm Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "trade_item_details_section",
+   "fieldtype": "Section Break",
+   "label": "Trade Item Details"
+  },
+  {
+   "fieldname": "trade_item",
+   "fieldtype": "HTML",
+   "label": "Trade Item "
+  },
+  {
+   "fieldname": "section_break_wbgk",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "arrear_amount",
+   "fieldtype": "Currency",
+   "label": "Arrear Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_kgsd",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "advance_amount",
+   "fieldtype": "Currency",
+   "label": "Advance Amount"
+  },
+  {
+   "fieldname": "column_break_mmja",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "total_payable",
+   "fieldtype": "Currency",
+   "label": "Total Payable",
+   "read_only": 1
+  },
+  {
+   "fieldname": "mode_of_payment_section",
+   "fieldtype": "Section Break",
+   "label": "Mode of Payment"
+  },
+  {
+   "fieldname": "payment_mode",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Payment Mode",
+   "options": "\nCash\nNetBanking\nCheque\nPOS\nNEFT\nRTGS\nDD",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.payment_mode == 'Cheque'",
+   "fieldname": "cheque_details_section",
+   "fieldtype": "Section Break",
+   "label": "Cheque Details"
+  },
+  {
+   "fieldname": "column_break_zubm",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_ejzl",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "account_holder_name",
+   "fieldtype": "Data",
+   "label": "Account Holder Name",
+   "mandatory_depends_on": "eval:doc.payment_mode == 'Cheque'"
+  },
+  {
+   "fieldname": "column_break_qhjq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.payment_mode == 'POS'",
+   "fieldname": "pos_details",
+   "fieldtype": "Section Break",
+   "label": "POS Trasaction Details"
+  },
+  {
+   "fieldname": "column_break_xung",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_mgsh",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_xfkj",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.payment_mode == 'NetBanking' && doc.total_payable > 0",
+   "fieldname": "upi_transaction_details_section",
+   "fieldtype": "Section Break",
+   "label": "UPI Transaction Details"
+  },
+  {
+   "fieldname": "transaction_date",
+   "fieldtype": "Date",
+   "label": "Transaction Date"
+  },
+  {
+   "fieldname": "column_break_ujbp",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_ocnf",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_farx",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "organisation_name",
+   "fieldtype": "Data",
+   "label": "Organisation Name"
+  },
+  {
+   "fieldname": "section_break_xeks",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "remark",
+   "fieldtype": "Small Text",
+   "label": "Remark"
+  },
+  {
+   "fieldname": "payment",
+   "fieldtype": "Button",
+   "label": "Payment"
+  },
+  {
+   "default": "Pending",
+   "fieldname": "payment_status",
+   "fieldtype": "Select",
+   "label": "Payment Status",
+   "options": "Pending\nCompleted\nFailed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "assessment_year",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Assessment Year",
+   "options": "Fiscal Year",
+   "read_only": 1
+  },
+  {
+   "fieldname": "buttons",
+   "fieldtype": "HTML",
+   "label": "Buttons"
+  },
+  {
+   "fieldname": "cheque_issue_date",
+   "fieldtype": "Date",
+   "label": "Cheque Issue Date",
+   "mandatory_depends_on": "eval:doc.payment_mode == 'Cheque'"
+  },
+  {
+   "fieldname": "cheque_number",
+   "fieldtype": "Data",
+   "label": "Cheque No",
+   "mandatory_depends_on": "eval:doc.payment_mode == 'Cheque'"
+  },
+  {
+   "fieldname": "bank_name",
+   "fieldtype": "Data",
+   "label": "Cheque Issued Bank",
+   "mandatory_depends_on": "eval:doc.payment_mode == 'Cheque'"
+  },
+  {
+   "fieldname": "pos_reference_number",
+   "fieldtype": "Data",
+   "label": "POS Reference Number"
+  },
+  {
+   "fieldname": "last_4_digits_of_card",
+   "fieldtype": "Data",
+   "label": "Last 4 digits of card"
+  },
+  {
+   "fieldname": "epay_transaction_number",
+   "fieldtype": "Data",
+   "label": "Epay Transaction Number"
+  },
+  {
+   "fieldname": "epay_bank_name",
+   "fieldtype": "Data",
+   "label": "Epay Bank Name"
+  },
+  {
+   "fieldname": "epay_bank_date",
+   "fieldtype": "Date",
+   "label": "Epay Bank Date"
+  },
+  {
+   "default": "ULB",
+   "fieldname": "mode_of_collection",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "in_list_view": 1,
+   "label": "Mode of Collection",
+   "options": "ULB\nCitizen Web\nCitizen Mobile\nPOS",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ulb",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "ULB",
+   "options": "ULB",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_vybu",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "cashdesk_demands",
+   "fieldtype": "Table",
+   "options": "Trade Charges",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_itie",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_psou",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_djck",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_sqkh",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_jbmg",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_pnje",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_zeth",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_zsmn",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "firm_type",
+   "fieldtype": "Link",
+   "label": "Firm Type",
+   "options": "Type of firms",
+   "read_only": 1
+  },
+  {
+   "fieldname": "consumer_name",
+   "fieldtype": "Data",
+   "label": "Consumer Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "consumer_address",
+   "fieldtype": "Small Text",
+   "label": "Firm Address",
+   "read_only": 1
+  },
+  {
+   "fieldname": "mobile_number",
+   "fieldtype": "Data",
+   "label": "Mobile Number",
+   "read_only": 1
+  },
+  {
+   "fieldname": "email_id",
+   "fieldtype": "Data",
+   "label": "Email",
+   "read_only": 1
+  },
+  {
+   "description": "Trade License Number",
+   "fieldname": "consumer_number",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Registration No",
+   "options": "Trade License Master",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "current_year_amount",
+   "fieldtype": "Currency",
+   "label": "Current Year Amount",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_gsox",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "arrear_details",
+   "fieldtype": "Table",
+   "label": "Arrear Details",
+   "options": "Trade Cashdesk Arrear"
+  },
+  {
+   "fieldname": "epay_mobile_number",
+   "fieldtype": "Data",
+   "label": "Epay Mobile Number",
+   "read_only": 1
+  },
+  {
+   "fieldname": "enp_payment_gateway",
+   "fieldtype": "Link",
+   "label": "ENP Payment Gateway",
+   "options": "ENP Payment Gateway",
+   "read_only": 1
+  },
+  {
+   "fieldname": "other_firm_type",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Firm Type",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "katta_posting",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Katta Posting"
+  },
+  {
+   "depends_on": "eval:doc.katta_posting == \"1\"",
+   "fieldname": "section_break_vcig",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_udrq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "katta_book_no",
+   "fieldtype": "Data",
+   "label": "Katta Book No",
+   "mandatory_depends_on": "eval:doc.katta_posting == \"1\"",
+   "options": "Trade Katta Details"
+  },
+  {
+   "fieldname": "column_break_kixz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "katta_receipt_no",
+   "fieldtype": "Data",
+   "label": "Katta Receipt No",
+   "mandatory_depends_on": "eval:doc.katta_posting == \"1\""
+  },
+  {
+   "fieldname": "column_break_grao",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "katta_receipt_date",
+   "fieldtype": "Date",
+   "label": "Katta Receipt Date",
+   "mandatory_depends_on": "eval:doc.katta_posting == \"1\""
+  },
+  {
+   "fieldname": "katta_collection_user",
+   "fieldtype": "Data",
+   "label": "Katta Collection User",
+   "mandatory_depends_on": "eval:doc.katta_posting == \"1\"",
+   "read_only": 1
+  },
+  {
+   "fieldname": "organization_name",
+   "fieldtype": "Data",
+   "label": "POS Organization Name"
+  },
+  {
+   "description": "Update Mobile Number via OTP",
+   "fieldname": "update_mobile_number",
+   "fieldtype": "Button",
+   "label": "Update Mobile Number"
+  },
+  {
+   "depends_on": "eval:doc.payment_mode == 'NEFT'",
+   "fieldname": "neft_details_section",
+   "fieldtype": "Section Break",
+   "label": "NEFT Details"
+  },
+  {
+   "fieldname": "neft_payment_details",
+   "fieldtype": "Date",
+   "label": "Payment Date",
+   "mandatory_depends_on": "eval:doc.payment_mode == 'NEFT'"
+  },
+  {
+   "fieldname": "column_break_zbda",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "neft_ref_number",
+   "fieldtype": "Data",
+   "label": "Reference Number",
+   "mandatory_depends_on": "eval:doc.payment_mode == 'NEFT'"
+  },
+  {
+   "fieldname": "column_break_wiqk",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "neft_account_holder_name",
+   "fieldtype": "Data",
+   "label": "Account Holder Name",
+   "mandatory_depends_on": "eval:doc.payment_mode == 'NEFT'"
+  },
+  {
+   "fieldname": "column_break_kclp",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "neft_bank_name",
+   "fieldtype": "Data",
+   "label": "Bank Name",
+   "mandatory_depends_on": "eval:doc.payment_mode == 'NEFT'"
+  },
+  {
+   "depends_on": "eval:doc.payment_mode == 'RTGS'",
+   "fieldname": "rtgs_details_section",
+   "fieldtype": "Section Break",
+   "label": "RTGS Details"
+  },
+  {
+   "fieldname": "rtgs_payment_details",
+   "fieldtype": "Date",
+   "label": "Payment Date",
+   "mandatory_depends_on": "eval:doc.payment_mode == 'RTGS'"
+  },
+  {
+   "fieldname": "column_break_kicn",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "rtgs_ref_number",
+   "fieldtype": "Data",
+   "label": "Reference Number",
+   "mandatory_depends_on": "eval:doc.payment_mode == 'RTGS'"
+  },
+  {
+   "fieldname": "column_break_cvqz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "rtgs_account_holder_name",
+   "fieldtype": "Data",
+   "label": "Account Holder Name",
+   "mandatory_depends_on": "eval:doc.payment_mode == 'RTGS'"
+  },
+  {
+   "fieldname": "column_break_yufn",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "rtgs_bank_name",
+   "fieldtype": "Data",
+   "label": "Bank Name",
+   "mandatory_depends_on": "eval:doc.payment_mode == 'RTGS'"
+  },
+  {
+   "depends_on": "eval:doc.payment_mode == 'DD'",
+   "fieldname": "dd_details_section",
+   "fieldtype": "Section Break",
+   "label": "DD Details"
+  },
+  {
+   "fieldname": "dd_number",
+   "fieldtype": "Data",
+   "label": "DD Number",
+   "mandatory_depends_on": "eval:doc.payment_mode == 'DD'"
+  },
+  {
+   "fieldname": "dd_branch",
+   "fieldtype": "Data",
+   "label": "Issuing Branch Name",
+   "mandatory_depends_on": "eval:doc.payment_mode == 'DD'"
+  },
+  {
+   "fieldname": "column_break_zasw",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "dd_date",
+   "fieldtype": "Date",
+   "label": "DD Date",
+   "mandatory_depends_on": "eval:doc.payment_mode == 'DD'"
+  },
+  {
+   "fieldname": "dd_applicant_name",
+   "fieldtype": "Data",
+   "label": "Drawer/Applicant Name",
+   "mandatory_depends_on": "eval:doc.payment_mode == 'DD'"
+  },
+  {
+   "fieldname": "column_break_nuwd",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "dd_payee_name",
+   "fieldtype": "Data",
+   "label": "Payee Name",
+   "mandatory_depends_on": "eval:doc.payment_mode == 'DD'"
+  },
+  {
+   "fieldname": "column_break_xpnq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "dd_bank",
+   "fieldtype": "Data",
+   "label": "Issuing Bank Name",
+   "mandatory_depends_on": "eval:doc.payment_mode == 'DD'"
+  },
+  {
+   "fieldname": "pos_collection_type",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "POS Collection Type",
+   "options": "\nCard\nUPI"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-03-09 12:43:25.862256",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "Trade Cash Desk",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade Clerk",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade User",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade Bill Collector - Indore",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Bill Collector - Indore",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

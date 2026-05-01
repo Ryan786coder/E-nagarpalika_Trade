@@ -1,0 +1,32 @@
+{
+ "content": null,
+ "creation": "2025-04-03 19:29:32.264710",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 17,
+ "modified": "2026-01-20 18:27:48.875365",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "trade-arrear-correction-mis",
+ "owner": "Administrator",
+ "page_name": "trade-arrear-correction-mis",
+ "roles": [
+  {
+   "role": "Trade HOD"
+  },
+  {
+   "role": "Trade Admin"
+  },
+  {
+   "role": "Trade HOD - Chicken/Fish Vendor"
+  },
+  {
+   "role": "Trade Clerk"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Trade Arrear Correction MIS Report"
+}

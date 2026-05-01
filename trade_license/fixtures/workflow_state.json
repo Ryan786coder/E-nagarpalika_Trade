@@ -1,0 +1,92 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-12-31 14:18:18.262311",
+  "name": "Approved by ARO",
+  "style": "",
+  "workflow_state_name": "Approved by ARO"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-12-31 14:17:58.624736",
+  "name": "Approved by Inspector",
+  "style": "",
+  "workflow_state_name": "Approved by Inspector"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-12-31 14:18:30.767381",
+  "name": "Rejected by HOD",
+  "style": "",
+  "workflow_state_name": "Rejected by HOD"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-12-31 14:17:44.783668",
+  "name": "Rejected by Clerk",
+  "style": "",
+  "workflow_state_name": "Rejected by Clerk"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-12-31 14:18:44.611379",
+  "name": "Approved by HOD",
+  "style": "",
+  "workflow_state_name": "Approved by HOD"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2025-08-28 10:32:37.074806",
+  "name": "On Hold",
+  "style": "",
+  "workflow_state_name": "On Hold"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2025-08-21 11:12:40.844006",
+  "name": "Resubmitted",
+  "style": "",
+  "workflow_state_name": "Resubmitted"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-09-13 13:27:45.726024",
+  "name": "Pending",
+  "style": "Info",
+  "workflow_state_name": "Pending"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2025-01-08 15:41:19.106597",
+  "name": "Inspection Done",
+  "style": "",
+  "workflow_state_name": "Inspection Done"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-12-31 14:16:59.117146",
+  "name": "Approved by Clerk",
+  "style": "",
+  "workflow_state_name": "Approved by Clerk"
+ }
+]

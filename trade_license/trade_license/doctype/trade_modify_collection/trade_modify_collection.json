@@ -1,0 +1,52 @@
+{
+ "actions": [],
+ "autoname": "TMC-.ulb.-.YYYY.-.#######",
+ "creation": "2025-03-27 17:03:43.625538",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "credit_code",
+  "credit_type",
+  "amount"
+ ],
+ "fields": [
+  {
+   "fetch_from": "credit_code.description",
+   "fieldname": "credit_type",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Credit Type",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Amount",
+   "reqd": 1
+  },
+  {
+   "fieldname": "credit_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Credit Code",
+   "options": "Trade Demand Type",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-02-26 12:52:21.356585",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "Trade Modify Collection",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,184 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "autoname": "TIMP-.######",
+ "creation": "2025-01-30 18:05:41.084751",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "valid_from",
+  "ulb",
+  "column_break_mpwa",
+  "valid_to",
+  "ulb_name",
+  "section_break_oxpe",
+  "item_code",
+  "trade_type",
+  "item_detail",
+  "price_per_unit",
+  "column_break_kugo",
+  "item_name",
+  "description_in_hindi",
+  "rate",
+  "service_charge",
+  "section_break_zqoe",
+  "apply_separate_charges_for_first_and_renewal",
+  "renewal_rate"
+ ],
+ "fields": [
+  {
+   "fieldname": "ulb",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "ULB",
+   "options": "ULB",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "ulb.ulb_name",
+   "fieldname": "ulb_name",
+   "fieldtype": "Data",
+   "label": "ULB Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Item Code",
+   "options": "Trade Item Master",
+   "reqd": 1
+  },
+  {
+   "fieldname": "trade_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Trade Type",
+   "options": "Trade Type",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_kugo",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "valid_from",
+   "fieldtype": "Date",
+   "label": "Valid From",
+   "reqd": 1
+  },
+  {
+   "fieldname": "valid_to",
+   "fieldtype": "Date",
+   "label": "Valid To",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "item_code.item_name",
+   "fetch_if_empty": 1,
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "label": "Item Name"
+  },
+  {
+   "default": "0",
+   "fieldname": "rate",
+   "fieldtype": "Currency",
+   "label": "Rate"
+  },
+  {
+   "default": "0",
+   "fieldname": "service_charge",
+   "fieldtype": "Currency",
+   "label": "Service Charge"
+  },
+  {
+   "fetch_from": "item_code.item_detail",
+   "fieldname": "item_detail",
+   "fieldtype": "Data",
+   "label": "Item Detail",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_mpwa",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_oxpe",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "price_per_unit",
+   "fieldtype": "Check",
+   "label": "Price Per Unit"
+  },
+  {
+   "fieldname": "section_break_zqoe",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "apply_separate_charges_for_first_and_renewal",
+   "fieldtype": "Check",
+   "label": "Apply Separate Charges for First-Time and Renewal"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.apply_separate_charges_for_first_and_renewal == 1",
+   "fieldname": "renewal_rate",
+   "fieldtype": "Currency",
+   "label": "Renewal Rate",
+   "precision": "2"
+  },
+  {
+   "fetch_from": "item_code.description_in_hindi",
+   "fetch_if_empty": 1,
+   "fieldname": "description_in_hindi",
+   "fieldtype": "Data",
+   "label": "Description in Hindi"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-02-26 12:30:01.133286",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "Trade Item Price",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade Bill Collector - Indore",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "item_detail"
+}

@@ -1,0 +1,838 @@
+{
+ "actions": [],
+ "autoname": "TLA-.YYYY.-.######",
+ "creation": "2024-11-07 14:27:40.382896",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "general_details_tab",
+  "ulb",
+  "integration_button",
+  "samagra",
+  "aadhar",
+  "applied_by",
+  "paid_date",
+  "paid",
+  "demand_generated",
+  "column_break_lube",
+  "user_id",
+  "property_details_section",
+  "property_owner_name",
+  "property_owner_father",
+  "column_break_ojcy",
+  "property_owner_mobile",
+  "firm_details_section",
+  "firm_name",
+  "firm_type",
+  "column_break_prkf",
+  "trade_type",
+  "ownership_type",
+  "column_break_lvjp",
+  "joint_partner_name_if_any",
+  "other_firm_type",
+  "firm_addess_section",
+  "column_break_nkvz",
+  "firm_houseplotbuilding_no",
+  "firm_ward",
+  "firm_zone",
+  "firm_ward_name",
+  "longitude",
+  "latitude",
+  "column_break_qgrz",
+  "firm_street",
+  "firm_colony",
+  "city",
+  "firm_pin_code",
+  "data_sync_form",
+  "section_break_lxch",
+  "ghumasta_id",
+  "column_break_mbya",
+  "property_id",
+  "column_break_kbhq",
+  "samagra_id",
+  "column_break_snvm",
+  "aadhar_id",
+  "applicant_details_tab",
+  "section_break_jqun",
+  "firm_details_same_as_general_details",
+  "column_break_pvqd",
+  "column_break_pcmr",
+  "section_break_dwda",
+  "applicant_ulb",
+  "applicant_name",
+  "applicant_relationship",
+  "father_name",
+  "houseplotbuilding_no",
+  "ward",
+  "ward_name",
+  "zone",
+  "zone_name",
+  "is_firm_rate_type",
+  "is_firm_rate_fix",
+  "column_break_otnk",
+  "date_of_application",
+  "mobile",
+  "email",
+  "street",
+  "colony",
+  "colony_name",
+  "pin_code",
+  "upload_documents_tab",
+  "section_break_xylm",
+  "upload_documents",
+  "upload_additional_documents",
+  "section_break_eavr",
+  "add_additional_documents",
+  "column_break_kovq",
+  "delete_additional_documents",
+  "column_break_xjjh",
+  "column_break_pubo",
+  "joint_partner_details_section",
+  "partner_details",
+  "item_details_tab",
+  "section_break_oknk",
+  "trade_items",
+  "section_break_gczi",
+  "item_fees",
+  "firm_size_in_sq_feet",
+  "firm_type_wise_rate",
+  "column_break_tiem",
+  "service_charge",
+  "trade_firm_type",
+  "column_break_hxan",
+  "form_fees",
+  "column_break_hvmh",
+  "total_amount",
+  "section_break_vbjo",
+  "trade_charges",
+  "section_break_gywg",
+  "self_declaration",
+  "workflow_tab",
+  "approval_status_section",
+  "application_status"
+ ],
+ "fields": [
+  {
+   "fieldname": "trade_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Trade Type ",
+   "options": "Trade Type",
+   "reqd": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "date_of_application",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Date of Application",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "property_id",
+   "fieldtype": "Data",
+   "label": "Property ID ",
+   "read_only": 1
+  },
+  {
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "label": "City",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_otnk",
+   "fieldtype": "Column Break",
+   "hidden": 1
+  },
+  {
+   "fieldname": "ward",
+   "fieldtype": "Link",
+   "ignore_user_permissions": 1,
+   "label": "Ward ",
+   "options": "Ward",
+   "reqd": 1
+  },
+  {
+   "fieldname": "zone",
+   "fieldtype": "Link",
+   "ignore_user_permissions": 1,
+   "label": "Zone ",
+   "options": "Zone"
+  },
+  {
+   "fieldname": "general_details_tab",
+   "fieldtype": "Tab Break",
+   "label": "Firm Details"
+  },
+  {
+   "depends_on": "eval:(!doc.__islocal || (doc.data_sync_form == 'Property' || doc.data_sync_form == 'Ghumasta' || doc.data_sync_form == 'Aadhar' || doc.data_sync_form == 'Samagra'))",
+   "fieldname": "upload_documents_tab",
+   "fieldtype": "Tab Break",
+   "label": "Upload Documents"
+  },
+  {
+   "fieldname": "firm_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Firm type",
+   "options": "Type of firms",
+   "reqd": 1
+  },
+  {
+   "fieldname": "houseplotbuilding_no",
+   "fieldtype": "Data",
+   "label": "House/Plot/Building No.",
+   "reqd": 1
+  },
+  {
+   "fieldname": "street",
+   "fieldtype": "Data",
+   "label": "Street",
+   "reqd": 1
+  },
+  {
+   "fieldname": "pin_code",
+   "fieldtype": "Data",
+   "label": "Pin code",
+   "read_only_depends_on": "eval:doc.firm_details_same_as_general_details == 1",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_nkvz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ulb",
+   "fieldtype": "Link",
+   "label": "ULB",
+   "options": "ULB",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.__islocal",
+   "fieldname": "integration_button",
+   "fieldtype": "HTML",
+   "label": "Integration Button",
+   "options": "<div style=\"display: flex; align-items: center;\">\n  <button id=\"ghumasta-aadhar-button\" style=\"margin-left: 10px; padding: 5px 10px; background-color: #164897; color: white; border: none; border-radius: 5px; cursor: pointer;\">\n    {{ __(\"Ghumasta\") }}\n  </button>\n<button id=\"property-button\" style=\"margin-left: 10px; padding: 5px 10px; background-color: #164897; color: white; border: none; border-radius: 5px; cursor: pointer;\">\n    {{ __(\"Property ID\") }}\n  </button>\n<button id=\"samagra-trade-button\" style=\"margin-left: 10px; padding: 5px 10px; background-color: #164897; color: white; border: none; border-radius: 5px; cursor: pointer;\">\n    {{ __(\"Samagra ID\") }}\n  </button>\n</div>"
+  },
+  {
+   "fieldname": "samagra",
+   "fieldtype": "Button",
+   "hidden": 1,
+   "label": "Samagra"
+  },
+  {
+   "fieldname": "aadhar",
+   "fieldtype": "Button",
+   "hidden": 1,
+   "label": "Aadhar"
+  },
+  {
+   "depends_on": "eval:(!doc.__islocal || (doc.data_sync_form == 'Property' || doc.data_sync_form == 'Ghumasta' || doc.data_sync_form == 'Aadhar' || doc.data_sync_form == 'Samagra'))",
+   "fieldname": "section_break_dwda",
+   "fieldtype": "Section Break",
+   "label": "Applicant Details"
+  },
+  {
+   "depends_on": "!eval:doc.name",
+   "fieldname": "workflow_tab",
+   "fieldtype": "Tab Break",
+   "label": "Workflow"
+  },
+  {
+   "fieldname": "approval_status_section",
+   "fieldtype": "Section Break",
+   "label": "Approval Status"
+  },
+  {
+   "fieldname": "application_status",
+   "fieldtype": "Table",
+   "options": "Trade Application Status"
+  },
+  {
+   "fieldname": "trade_items",
+   "fieldtype": "Table",
+   "options": "Trade Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_qgrz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.is_firm_rate_type == 0",
+   "fieldname": "section_break_oknk",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "mobile",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Mobile",
+   "options": "Phone",
+   "reqd": 1
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email"
+  },
+  {
+   "description": "<div style=\"color: red; font-weight: bold;\">Supported Formats: .jpg, .png, .svg, .pdf | Max File Size: 25MB</div>",
+   "fieldname": "section_break_xylm",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "upload_documents",
+   "fieldtype": "Table",
+   "label": "Upload Documents",
+   "options": "Upload Trade Documents"
+  },
+  {
+   "default": "0",
+   "description": "\n",
+   "fieldname": "self_declaration",
+   "fieldtype": "Check",
+   "label": "<label class=\"control-label reqd\" style=\"padding-right: 0px;\">I agree for terms and conditions</label>",
+   "read_only": 1
+  },
+  {
+   "fieldname": "applicant_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Applicant Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "father_name",
+   "fieldtype": "Data",
+   "label": "Father/Husband Name",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.is_firm_rate_type == 0",
+   "fieldname": "service_charge",
+   "fieldtype": "Currency",
+   "label": "Service Charge",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "form_fees",
+   "fieldtype": "Currency",
+   "label": "Form Fees",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_lxch",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "samagra_id",
+   "fieldtype": "Data",
+   "label": "Samagra ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_mbya",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "aadhar_id",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Aadhar ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_kbhq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ghumasta_id",
+   "fieldtype": "Data",
+   "label": "Ghumasta ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_snvm",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.is_firm_rate_type == 0",
+   "fieldname": "item_fees",
+   "fieldtype": "Currency",
+   "label": "Item Fees",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "total_amount",
+   "fieldtype": "Currency",
+   "label": "Total Amount",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_gczi",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_tiem",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_hxan",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_hvmh",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "applicant_relationship",
+   "fieldtype": "Link",
+   "label": "Applicant Relationship",
+   "options": "Relation"
+  },
+  {
+   "depends_on": "eval:(!doc.__islocal || (doc.data_sync_form == 'Property' || doc.data_sync_form == 'Ghumasta' || doc.data_sync_form == 'Aadhar' || doc.data_sync_form == 'Samagra'))",
+   "fieldname": "item_details_tab",
+   "fieldtype": "Tab Break",
+   "label": "Item Details"
+  },
+  {
+   "fieldname": "section_break_gywg",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "joint_partner_details_section",
+   "fieldtype": "Section Break",
+   "label": "Joint Partner Details"
+  },
+  {
+   "depends_on": "eval:doc.joint_partner_name_if_any != 'N/A'",
+   "fieldname": "partner_details",
+   "fieldtype": "Table",
+   "label": "Partner Details",
+   "options": "Trade Joint Partner Details"
+  },
+  {
+   "fieldname": "section_break_vbjo",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "trade_charges",
+   "fieldtype": "Table",
+   "hidden": 1,
+   "options": "Trade Charges",
+   "read_only": 1
+  },
+  {
+   "fieldname": "firm_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Firm name ",
+   "read_only_depends_on": "eval: doc.data_sync_form == 'Ghumasta' || doc.workflow_state == 'Returned'",
+   "reqd": 1
+  },
+  {
+   "fieldname": "longitude",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Longitude"
+  },
+  {
+   "fieldname": "latitude",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Latitude"
+  },
+  {
+   "fetch_from": "ward.ward_name",
+   "fieldname": "ward_name",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Ward Name"
+  },
+  {
+   "fetch_from": "zone.zone_name",
+   "fieldname": "zone_name",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Zone Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "colony",
+   "fieldtype": "Link",
+   "label": "Colony",
+   "options": "Colony",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.data_sync_form == \"Property\"",
+   "fetch_from": "colony.colony",
+   "fieldname": "colony_name",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Colony Name"
+  },
+  {
+   "default": "ULB",
+   "fieldname": "applied_by",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Applied By",
+   "options": "\nULB\nCitizen Web\nCitizen Mobile\nUmang\nmpeseva"
+  },
+  {
+   "default": "0",
+   "fieldname": "demand_generated",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Demand Generated"
+  },
+  {
+   "default": "0",
+   "fieldname": "paid",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Paid"
+  },
+  {
+   "fieldname": "paid_date",
+   "fieldtype": "Datetime",
+   "hidden": 1,
+   "label": "Paid Date",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:(!doc.__islocal || (doc.data_sync_form == 'Property' || doc.data_sync_form == 'Ghumasta' || doc.data_sync_form == 'Aadhar' || doc.data_sync_form == 'Samagra'))",
+   "fieldname": "section_break_jqun",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "firm_details_same_as_general_details",
+   "fieldtype": "Check",
+   "label": "Applicant Details same as Firm Details"
+  },
+  {
+   "fieldname": "column_break_pvqd",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_pcmr",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:(!doc.__islocal || (doc.data_sync_form == 'Property' || doc.data_sync_form == 'Ghumasta' || doc.data_sync_form == 'Aadhar' || doc.data_sync_form == 'Samagra'))",
+   "fieldname": "firm_details_section",
+   "fieldtype": "Section Break",
+   "label": "Firm Details"
+  },
+  {
+   "fieldname": "firm_ward",
+   "fieldtype": "Link",
+   "label": "Ward ",
+   "options": "Ward",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "firm_ward.ward_name",
+   "fieldname": "firm_ward_name",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Ward Name"
+  },
+  {
+   "fieldname": "firm_zone",
+   "fieldtype": "Link",
+   "label": "Zone ",
+   "options": "Zone"
+  },
+  {
+   "fieldname": "firm_houseplotbuilding_no",
+   "fieldtype": "Data",
+   "label": "House/Plot/Building No.",
+   "read_only_depends_on": "eval:doc.data_sync_form == \"Property\"",
+   "reqd": 1
+  },
+  {
+   "fieldname": "firm_street",
+   "fieldtype": "Data",
+   "label": "Street",
+   "reqd": 1
+  },
+  {
+   "fieldname": "data_sync_form",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Data Sync From",
+   "options": "\nProperty\nGhumasta\nSamagra\nAadhar",
+   "read_only": 1
+  },
+  {
+   "fieldname": "firm_pin_code",
+   "fieldtype": "Data",
+   "label": "Pin code",
+   "read_only": 1,
+   "read_only_depends_on": "eval:(doc.property_id != \"\" && doc.firm_street != \"\")",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_prkf",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "firm_colony",
+   "fieldtype": "Link",
+   "label": "Colony",
+   "options": "Colony",
+   "reqd": 1
+  },
+  {
+   "default": "N/A",
+   "fieldname": "joint_partner_name_if_any",
+   "fieldtype": "Select",
+   "label": "Joint Partner (if any)",
+   "options": "N/A\n1\n2\n3\n4"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_firm_rate_type",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Is Firm Rate Type",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.is_firm_rate_type == 1 && doc.is_firm_rate_fix == 0",
+   "fieldname": "firm_size_in_sq_feet",
+   "fieldtype": "Float",
+   "label": "Firm Size (In Sq. Feet)",
+   "mandatory_depends_on": "eval:doc.is_firm_rate_type == 1"
+  },
+  {
+   "depends_on": "eval:doc.is_firm_rate_type == 1",
+   "fieldname": "trade_firm_type",
+   "fieldtype": "Link",
+   "label": "Trade Firm Type",
+   "mandatory_depends_on": "eval:doc.is_firm_rate_type == 1",
+   "options": "Trade Firm Type"
+  },
+  {
+   "depends_on": "eval:doc.is_firm_rate_type == 1",
+   "fieldname": "firm_type_wise_rate",
+   "fieldtype": "Int",
+   "label": "Firm type wise rate",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_firm_rate_fix",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Is Firm Rate Fix",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_lvjp",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:(!doc.__islocal || (doc.data_sync_form == 'Property' || doc.data_sync_form == 'Ghumasta' || doc.data_sync_form == 'Aadhar' || doc.data_sync_form == 'Samagra'))",
+   "fieldname": "firm_addess_section",
+   "fieldtype": "Section Break",
+   "label": "Firm Address"
+  },
+  {
+   "fieldname": "section_break_eavr",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "upload_additional_documents",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Upload Additional Documents"
+  },
+  {
+   "fieldname": "other_firm_type",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Other Firm type"
+  },
+  {
+   "depends_on": "eval:doc.__islocal",
+   "fieldname": "add_additional_documents",
+   "fieldtype": "Button",
+   "label": "Add Additional Documents"
+  },
+  {
+   "fieldname": "column_break_kovq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.__islocal",
+   "fieldname": "delete_additional_documents",
+   "fieldtype": "Button",
+   "label": "Delete Additional Documents"
+  },
+  {
+   "fieldname": "column_break_xjjh",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_pubo",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_lube",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "user_id",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "User Id"
+  },
+  {
+   "depends_on": "eval:(!doc.__islocal || (doc.data_sync_form == 'Property'))",
+   "fieldname": "property_details_section",
+   "fieldtype": "Section Break",
+   "label": "Property Owner Details"
+  },
+  {
+   "depends_on": "eval:doc.property_id != \"\"",
+   "fieldname": "property_owner_name",
+   "fieldtype": "Data",
+   "label": "Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "property_owner_father",
+   "fieldtype": "Data",
+   "label": "Father / Husband Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_ojcy",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.property_id != \"\"",
+   "fieldname": "property_owner_mobile",
+   "fieldtype": "Data",
+   "label": "Mobile Number",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ownership_type",
+   "fieldtype": "Select",
+   "label": "Ownership Type",
+   "options": "\nSelf-Owned\nLease\nRental\nProject Category"
+  },
+  {
+   "fieldname": "applicant_ulb",
+   "fieldtype": "Link",
+   "ignore_user_permissions": 1,
+   "label": "Applicant ULB",
+   "options": "ULB"
+  },
+  {
+   "fieldname": "applicant_details_tab",
+   "fieldtype": "Tab Break",
+   "label": "Applicant Details"
+  }
+ ],
+ "hide_toolbar": 1,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-02-26 12:42:29.593032",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "Trade License Application",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade Clerk",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade HOD",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade Inspector",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade Bill Collector - Indore",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "translated_doctype": 1
+}

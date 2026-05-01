@@ -1,0 +1,28 @@
+{
+ "content": null,
+ "creation": "2025-04-07 18:35:35.987689",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 9,
+ "modified": "2026-01-20 18:20:22.111990",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "trade_zone_wise_mis",
+ "owner": "Administrator",
+ "page_name": "trade_zone_wise_mis",
+ "roles": [
+  {
+   "role": "Trade HOD"
+  },
+  {
+   "role": "Trade HOD - Chicken/Fish Vendor"
+  },
+  {
+   "role": "Trade Clerk"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0
+}

@@ -1,0 +1,178 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2025-04-07 15:28:22.832629",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "transaction_id",
+  "registration_no",
+  "tax_amount",
+  "mobile_no",
+  "day_closure_status",
+  "column_break_qxfv",
+  "owner_name",
+  "bank_name",
+  "day_closure_date",
+  "transaction_date",
+  "column_break_xvxp",
+  "cheque_no",
+  "cheque_date",
+  "day_closure_by",
+  "transaction_time",
+  "column_break_wpdh",
+  "collection_status",
+  "collection_by",
+  "cheque_clearance_date",
+  "remark"
+ ],
+ "fields": [
+  {
+   "columns": 1,
+   "fieldname": "transaction_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Transaction ID",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "tax_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "mobile_no",
+   "fieldtype": "Data",
+   "label": "Mobile Number",
+   "read_only": 1
+  },
+  {
+   "fieldname": "day_closure_status",
+   "fieldtype": "Data",
+   "label": "Day Closure Status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_qxfv",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 1,
+   "fieldname": "owner_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Owner Name",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "bank_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Bank Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "day_closure_date",
+   "fieldtype": "Date",
+   "label": "Day Closure Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "transaction_date",
+   "fieldtype": "Date",
+   "label": "Transaction Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_xvxp",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "day_closure_by",
+   "fieldtype": "Data",
+   "label": "Day Closure By",
+   "read_only": 1
+  },
+  {
+   "fieldname": "transaction_time",
+   "fieldtype": "Time",
+   "label": "Transaction Time",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_wpdh",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "collection_by",
+   "fieldtype": "Data",
+   "label": "Collection By",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "cheque_clearance_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Cheque Clear Date"
+  },
+  {
+   "columns": 1,
+   "fieldname": "remark",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Token No./Rejection Remark",
+   "mandatory_depends_on": "__checked"
+  },
+  {
+   "columns": 1,
+   "fieldname": "registration_no",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Consumer Number",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "cheque_no",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Cheque Number",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "cheque_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Cheque Date",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "collection_status",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Cheque Status",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-05-15 11:37:31.440037",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "Trade Cheque Collection Details",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

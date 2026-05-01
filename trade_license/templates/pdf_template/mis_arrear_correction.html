@@ -1,0 +1,227 @@
+<html>
+<head>
+    <style>      
+        @media print {
+            body {
+                font-family: Arial, sans-serif;
+                margin: 0;
+                padding: 20px;
+                font-size: 12px;
+            }
+            #header {
+                background: #D8BFD8;
+                padding: 10px;
+                text-align: center;
+                margin-bottom: 20px;
+                font-size: 24px;
+                border-radius: 5px;
+            }
+            .table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 20px;
+            }
+            .table th, .table td {
+                border: 1px solid #000;
+                text-align: center;
+                padding: 8px;
+                font-size: 12px;
+            }
+            .table th {
+                background-color: #f2f2f2;
+                font-weight: bold;
+            }
+        }
+        .highlight {
+            background-color: #FFB400;
+        }
+        .clearfix::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+    </style>
+</head>
+<body>
+    {% if title == "create_credit" %}
+    <p id="header">{{ _('Arrear Correction Create Credit Trade Report') }}</p>
+    <div class="clearfix" style="margin-bottom:20px;">
+        <div class="highlight" style="width:20%; float: left;">
+            <p><b>{{ _('Collection Date') }}</b></p>
+        </div>
+        <div style="float: left; width:30%;">
+            <p>{{ from_date }} {{ _('to') }} {{ to_date }}</p>
+        </div>
+    </div>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>{{ _('ULB') }}</th>
+                <th>{{ _('Trade ID') }}</th>
+                <th>{{ _('Trade Owner Name') }}</th>
+                <th>{{ _('Ward') }}</th>
+                <th>{{ _('Zone') }}</th>
+                <th>{{ _('Shop Address') }}</th>
+                <th>{{ _('Mobile Number') }}</th>
+                <th>{{ _('Year') }}</th>
+                <th>{{ _('Month') }}</th>
+                <th>{{ _('Fees') }}</th>
+                <th>{{ _('Penalty') }}</th>
+                <th>{{ _('Form Fees') }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for transaction in transactions %}
+            <tr>
+                <td>{{ transaction.ulb or '' }}</td>
+                <td>{{ transaction.trade_id or '' }}</td>
+                <td>{{ transaction.trade_owner_name or '' }}</td>
+                <td>{{ transaction.ward or '' }}</td>
+                <td>{{ transaction.zone or '' }}</td>
+                <td>{{ transaction.shop_add or '' }}</td>
+                <td>{{ transaction.mobile_number or '' }}</td>
+                <td>{{ transaction.year or '' }}</td>
+                <td>{{ transaction.month or '' }}</td>
+                <td>{{ transaction.fees or '0' }}</td>
+                <td>{{ transaction.pentalty or '0' }}</td>
+                <td>{{ transaction.form_fees or '0' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>  
+
+    {% elif title == "delete_credit" %}
+    <p id="header">{{ _('Arrear Correction Delete Credit Trade Report') }}</p>
+    <div class="clearfix" style="margin-bottom:20px;">
+        <div class="highlight" style="width:20%; float: left;">
+            <p><b>{{ _('Collection Date') }}</b></p>
+        </div>
+        <div style="float: left; width:30%;">
+            <p>{{ from_date }} {{ _('to') }} {{ to_date }}</p>
+        </div>
+    </div>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>{{ _('ULB') }}</th>
+                <th>{{ _('Trade ID') }}</th>
+                <th>{{ _('Trade Owner Name') }}</th>
+                <th>{{ _('Ward') }}</th>
+                <th>{{ _('Zone') }}</th>
+                <th>{{ _('Shop Address') }}</th>
+                <th>{{ _('Mobile Number') }}</th>
+                <th>{{ _('Amount') }}</th>
+                <th>{{ _('Credit Type') }}</th>
+                <th>{{ _('Delete By') }}</th>
+                <th>{{ _('Delete Date') }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for transaction in transactions %}
+            <tr>
+                <td>{{ transaction.ulb or '' }}</td>
+                <td>{{ transaction.trade_id or '' }}</td>
+                <td>{{ transaction.trade_owner_name or '' }}</td>
+                <td>{{ transaction.ward or '' }}</td>
+                <td>{{ transaction.zone or '' }}</td>
+                <td>{{ transaction.shop_add or '' }}</td>
+                <td>{{ transaction.mobile_number or '' }}</td>
+                <td>{{ transaction.amount or '0' }}</td>
+                <td>{{ transaction.credit_type or '' }}</td>
+                <td>{{ transaction.deleted_by or '' }}</td>
+                <td>{{ transaction.delete_date or '' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    {% elif title == "create_demand" %}
+    <p id="header">{{ _('Arrear Correction Created Demand Trade Report') }}</p>
+    <div class="clearfix" style="margin-bottom:20px;">
+        <div class="highlight" style="width:20%; float: left;">
+            <p><b>{{ _('Collection Date') }}</b></p>
+        </div>
+        <div style="float: left; width:30%;">
+            <p>{{ from_date }} {{ _('to') }} {{ to_date }}</p>
+        </div>
+    </div>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>{{ _('ULB') }}</th>
+                <th>{{ _('Trade ID') }}</th>
+                <th>{{ _('Trade Owner Name') }}</th>
+                <th>{{ _('Ward') }}</th>
+                <th>{{ _('Zone') }}</th>
+                <th>{{ _('Shop Address') }}</th>
+                <th>{{ _('Mobile Number') }}</th>
+                <th>{{ _('Demand Type') }}</th>
+                <th>{{ _('Amount') }}</th>
+                <th>{{ _('Year') }}</th>
+                <th>{{ _('Month') }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for transaction in transactions %}
+            <tr>
+                <td>{{ transaction.ulb or '' }}</td>
+                <td>{{ transaction.trade_id or '' }}</td>
+                <td>{{ transaction.trade_owner_name or '' }}</td>
+                <td>{{ transaction.ward or '' }}</td>
+                <td>{{ transaction.zone or '' }}</td>
+                <td>{{ transaction.shop_add or '' }}</td>
+                <td>{{ transaction.mobile_number or '' }}</td>
+                <td>{{ transaction.demand_type or '' }}</td>
+                <td>{{ transaction.amount or '0' }}</td>
+                <td>{{ transaction.year or '' }}</td>
+                <td>{{ transaction.month or '' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    {% elif title == "delete_demand" %}
+    <p id="header">{{ _('Arrear Correction Delete Demand Trade Report') }}</p>
+    <div class="clearfix" style="margin-bottom:20px;">
+        <div class="highlight" style="width:20%; float: left;">
+            <p><b>{{ _('Collection Date') }}</b></p>
+        </div>
+        <div style="float: left; width:30%;">
+            <p>{{ from_date }} {{ _('to') }} {{ to_date }}</p>
+        </div>
+    </div>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>{{ _('ULB') }}</th>
+                <th>{{ _('Trade ID') }}</th>
+                <th>{{ _('Trade Owner Name') }}</th>
+                <th>{{ _('Ward') }}</th>
+                <th>{{ _('Zone') }}</th>
+                <th>{{ _('Shop Address') }}</th>
+                <th>{{ _('Mobile Number') }}</th>
+                <th>{{ _('Demand Type') }}</th>
+                <th>{{ _('Amount') }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for transaction in transactions %}
+            <tr>
+                <td>{{ transaction.ulb or '' }}</td>
+                <td>{{ transaction.trade_id or '' }}</td>
+                <td>{{ transaction.trade_owner_name or '' }}</td>
+                <td>{{ transaction.ward or '' }}</td>
+                <td>{{ transaction.zone or '' }}</td>
+                <td>{{ transaction.shop_add or '' }}</td>
+                <td>{{ transaction.mobile_number or '' }}</td>
+                <td>{{ transaction.demand_type or '' }}</td>
+                <td>{{ transaction.amount or '0' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>  
+    {% endif %}
+</body>
+</html>

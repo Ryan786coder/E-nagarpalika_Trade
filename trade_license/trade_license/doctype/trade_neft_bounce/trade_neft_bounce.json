@@ -1,0 +1,60 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-12-23 18:11:34.402100",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "fiscal_year",
+  "fees_rate",
+  "column_break_pmyh",
+  "fees_percentage",
+  "apply_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "fiscal_year",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Fiscal Year",
+   "options": "Fiscal Year",
+   "reqd": 1
+  },
+  {
+   "fieldname": "fees_rate",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Fees"
+  },
+  {
+   "fieldname": "column_break_pmyh",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fees_percentage",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Fees Percentage"
+  },
+  {
+   "fieldname": "apply_on",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Apply On",
+   "options": "\nItem Fees\nItem Fees + Penalty"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-12-23 18:15:17.723317",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "Trade NEFT Bounce",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

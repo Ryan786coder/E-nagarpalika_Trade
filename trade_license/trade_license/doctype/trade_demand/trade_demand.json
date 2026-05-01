@@ -1,0 +1,376 @@
+{
+ "actions": [],
+ "autoname": "TLD.{ulb}.-.YY.-.#######",
+ "creation": "2025-01-16 23:43:03.243176",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "is_system_generated",
+  "posting_date",
+  "reference_no",
+  "column_break_hhay",
+  "demand_generation_method",
+  "reference_document",
+  "trade_license_details_section",
+  "trade_license",
+  "ulb",
+  "ulb_name",
+  "ward",
+  "ward_name",
+  "column_break_slnz",
+  "old_registration_no",
+  "assessment_year",
+  "trader_name",
+  "zone",
+  "zone_name",
+  "demand_details_section",
+  "demand_type",
+  "demand_amount",
+  "status",
+  "receipt_number",
+  "column_break_gfqb",
+  "remarks",
+  "cleared",
+  "cleared_date",
+  "section_break_xkve",
+  "deleted",
+  "delete_reason",
+  "delete_date",
+  "demand_modified",
+  "modified_by_document"
+ ],
+ "fields": [
+  {
+   "default": "0",
+   "fieldname": "is_system_generated",
+   "fieldtype": "Check",
+   "label": "Is System Generated",
+   "read_only": 1
+  },
+  {
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Posting Date",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "column_break_hhay",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "demand_generation_method",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Demand Generation Method",
+   "options": "\nAuto Generated\nNew Trade License\nMissing Trade License\nTrade Arrear Modification\nUnpaid Demand Penalty\nClearing Engine",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reference_document",
+   "fieldtype": "Data",
+   "label": "Demand Generation Reference Document",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "trade_license_details_section",
+   "fieldtype": "Section Break",
+   "label": "Trade License Details"
+  },
+  {
+   "fieldname": "trade_license",
+   "fieldtype": "Link",
+   "label": "Trade License Number",
+   "options": "Trade License Master",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "ulb",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "ULB",
+   "options": "ULB",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fetch_from": "ulb.ulb_name",
+   "fieldname": "ulb_name",
+   "fieldtype": "Data",
+   "label": "ULB Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_slnz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "old_registration_no",
+   "fieldtype": "Data",
+   "label": "Old Registration No",
+   "read_only": 1
+  },
+  {
+   "fieldname": "assessment_year",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Assessment Year",
+   "options": "Fiscal Year",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "trader_name",
+   "fieldtype": "Data",
+   "label": "Trader Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "demand_details_section",
+   "fieldtype": "Section Break",
+   "label": "Demand Details"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Data",
+   "label": "Status",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_gfqb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "cleared",
+   "fieldtype": "Check",
+   "label": "Cleared",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "cleared_date",
+   "fieldtype": "Datetime",
+   "label": "Cleared Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "receipt_number",
+   "fieldtype": "Data",
+   "label": "Receipt Number",
+   "read_only": 1
+  },
+  {
+   "fieldname": "demand_type",
+   "fieldtype": "Link",
+   "label": "Demand Type",
+   "options": "Trade Demand Type",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "demand_amount",
+   "fieldtype": "Currency",
+   "label": "Demand Amount",
+   "precision": "2",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "description": "Legacy Data Reference",
+   "fieldname": "reference_no",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Reference No"
+  },
+  {
+   "fieldname": "section_break_xkve",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "deleted",
+   "fieldtype": "Check",
+   "label": "Deleted",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "delete_reason",
+   "fieldtype": "Small Text",
+   "label": "Delete Reason",
+   "read_only": 1
+  },
+  {
+   "fieldname": "delete_date",
+   "fieldtype": "Datetime",
+   "label": "Delete Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ward",
+   "fieldtype": "Link",
+   "label": "Ward",
+   "options": "Ward",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "ward.ward_name",
+   "fieldname": "ward_name",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Ward Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "zone",
+   "fieldtype": "Link",
+   "label": "Zone",
+   "options": "Zone",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "zone.zone_name",
+   "fieldname": "zone_name",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Zone Name",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "demand_modified",
+   "fieldtype": "Check",
+   "label": "Demand Modified",
+   "search_index": 1
+  },
+  {
+   "fieldname": "modified_by_document",
+   "fieldtype": "Data",
+   "label": "Modified By Document"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-03-09 16:12:50.865138",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "Trade Demand",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade Clerk",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade HOD",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade Inspector",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade Bill Collector - Indore",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade Clerk - Chicken/Fish Vendor",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade HOD - Chicken/Fish Vendor",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade Inspector - Chicken/Fish Vendor",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

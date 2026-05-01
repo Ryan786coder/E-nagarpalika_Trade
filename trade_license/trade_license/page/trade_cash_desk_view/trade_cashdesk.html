@@ -1,0 +1,178 @@
+<style>
+    .total-collection {
+                margin-bottom: 30px;
+            }
+
+            .collection-header {
+                color: #0066cc;
+                margin-bottom: 15px;
+                font-size: 18px;
+            }
+
+            .collection-grid {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 15px;
+                margin-bottom: 30px;
+            }
+
+            .collection-input {
+                padding: 8px 12px;
+                border: 1px solid #ddd;
+                border-radius: 4px;
+                width: 100%;
+                font-size: 14px;
+            }
+
+            .total-section {
+                margin-top: 20px;
+            }
+
+            .button-container {
+                display: flex;
+                justify-content: flex-end;
+                gap: 10px;
+                margin-bottom: 15px;
+            }
+
+            .download-btn {
+                padding: 6px 12px;
+                border-radius: 4px;
+                border: 1px solid #ddd;
+                background-color: #fff;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                gap: 5px;
+            }
+
+            .download-btn img {
+                width: 16px;
+                height: 16px;
+            }
+
+            .view-btn {
+                color: #0066cc;
+                cursor: pointer;
+            }
+
+            .search-icon {
+                color: #0066cc;
+                text-align: center;
+            }
+            
+            .styled-table {
+                width: 100%;
+                border-collapse: collapse;
+                max-height: 400px; /* Set your desired height limit */
+                overflow-x: auto;
+                overflow-y: auto; /* Enable vertical scrolling */
+                border: 1px solid #ccc; /* Optional: Add a border for clarity */
+            }
+
+            .styled-table th, .styled-table td {
+                padding: 10px;
+                border-bottom: 1px solid #e2e2e2;
+                color: #333;
+                text-align: center;
+                white-space: nowrap;
+            }
+            .styled-table thead tr {
+                position: sticky; /* Keep headers sticky */
+                top: 0; /* Sticky headers remain at the top */
+                z-index: 2; /* Ensure headers are above table rows */
+            }
+
+            .styled-table th {
+                background-color: #f0f8ff;
+                font-weight: bold;
+            }
+
+            .styled-table tbody tr:hover {
+                background-color: #f9f9f9;
+            }
+
+            .styled-table tbody tr:last-child td {
+                border-bottom: none;
+            }.cash-total-section {
+  max-height: 400px; /* Limit vertical height */
+  border: 1px solid #ddd; /* Optional: Add border for clarity */
+}
+
+    .cash-total-section {
+        margin-top: 20px;
+    }
+
+    .button-container {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+
+    .download-btn {
+        padding: 6px 12px;
+        border-radius: 4px;
+        border: 1px solid #ddd;
+        background-color: #fff;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .download-btn img {
+        width: 16px;
+        height: 16px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: white;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    th {
+        background-color: #f0f8ff;
+        padding: 12px;
+        text-align: left;
+        font-weight: bold;
+        border-bottom: 2px solid #dee2e6;
+    }
+
+    td {
+        padding: 12px;
+        border-bottom: 1px solid #dee2e6;
+        color: #666;
+    }
+
+    .view-btn {
+        color: #0066cc;
+        cursor: pointer;
+    }
+
+    .search-icon {
+        color: #0066cc;
+        text-align: center;
+    }
+    </style>
+    
+    <div class="total-collection">
+        <h2 class="collection-header">__("Application Details")</h2>
+        
+    </div>
+    <div >
+        <div class="button-container">
+            <button class="downloadExcel btn btn-sm btn-primary" style="margin-right: 10px;"><i class="fa fa-file-excel-o" aria-hidden="true"></i> Excel</button>
+            <button class="downloadPDF btn btn-sm btn-primary"><i class="fa fa-file-pdf-o" aria-hidden="true"></i> PDF</button>`
+        </div>
+        <div class="cash-total-section">
+            <div class="styled-table">
+                
+            </div>
+        </div>
+        
+    </div>
+    
+    

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Trade License Certificate</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #fff;
+      font-family: "Inter", sans-serif;
+      padding: 20px;
+      padding-top: 0px;
+    }
+
+    .page-container {
+      position: relative;
+      width: 100%;
+      max-width: 650px;
+      min-height: 980px;
+      height: auto;
+      margin: 0 auto 20px;
+      padding: 40px;
+      background: url("{{ template_data.main_data.borderimage }}");
+      background-repeat: no-repeat;
+      background-size: 650px 980px;
+      background-position: center;
+      border: 1px solid #000;
+      overflow: hidden;
+      page-break-after: auto;
+    }
+
+    .page-container:last-child {
+    page-break-after: auto !important;
+}
+  
+
+    .certificate {
+      background: #fff;
+      width: 100%;
+      padding: 10px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      border-radius: 80px;
+    }
+
+    .certificate-header { text-align: center; margin-top: 10px; }
+    .certificate-header img { width: 60px; height: 60px; }
+    .certificate-header h2 { font-size: 16px; margin-top: 5px; }
+
+    /* Top Table */
+    .certificate-table-top {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 5px;
+      background-color: #F2F3F4;
+      border-top: 1px solid #000;
+      border-bottom: 1px solid #000;
+    }
+
+    .certificate-table-top th,
+    .certificate-table-top td {
+      text-align: center;
+      font-size: 10px;
+      background-color: rgb(231, 231, 231);
+      padding: 4px 2px;
+    }
+
+    /* Main Info Table */
+    .certificate-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    .certificate-table th,
+    .certificate-table td {
+      padding: 4px;
+      text-align: left;
+      font-size: 10px;
+      vertical-align: top;
+      white-space: normal !important;
+      word-wrap: break-word;
+    }
+
+    /* Trade Table */
+    .certificate-table-item {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    .certificate-table-item th {
+      background-color: #fff;
+      border-top: 2px solid #000;
+      border-bottom: 2px solid #000;
+      padding: 6px;
+      text-align: left;
+      font-size: 10px;
+    }
+
+    .certificate-table-item td {
+      border-bottom: 1px solid #000;
+      padding: 6px;
+      font-size: 10px;
+      word-wrap: break-word;
+      white-space: normal;
+    }
+
+    .notes {
+      font-size: 8px;
+      margin-top: auto;
+      padding-left: 10px;
+    }
+
+    .notes ol { padding-left: 18px; }
+
+    .footer {
+      width: 100%;
+      overflow: hidden;
+      margin-top: auto;
+      margin-bottom: 10px;
+      padding-top: 20px;
+    }
+    
+    .qr-code {
+      float: left;
+      width: 45%;
+      margin-top: 30px;
+    }
+    
+    .qr-code img {
+      height: 80px;
+      width: 80px;
+    }
+    
+   .footer-text {
+    float: right;
+    width: 50%;
+    text-align: center;
+    margin-top: 20px;
+    font-size: 10px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;   /* Centers horizontally */
+    justify-content: flex-start;
+
+}
+
+
+
+.sign-box {
+    width: 150px;
+    height: 100px;
+    border: 1px solid #000;
+    background-color: #f9f9f9;
+    margin: 0 auto;        /* Ensures it stays centered */
+}
+
+
+    .font-heading {
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .font-value {
+      font-weight: 400;
+      font-size: 12px;
+    }
+
+    .bottom-text {
+      margin-top: 0px;
+    }
+
+    .second-page-content {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .table-container {
+      flex-grow: 1;
+    }
+    	.bottom-footer{
+		  position: absolute;
+		bottom: 0;
+		width: 100%;
+		left: 7px;
+	}
+  
+    @media print {
+      body { padding: 0; padding-left: 13px; min-height: 980px; height: auto;}
+      .page-container { border: none; border-radius: 0; }
+      .certificate { border-radius: 0; }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- FIRST PAGE -->
+  <div class="page-container">
+    <div class="certificate">
+
+      {% if template_data.main_data.owner_photo %}
+      <img src="{{ template_data.main_data.owner_photo }}" style="position:absolute; top:60px; right:33px; width:90px; height:100px;" />
+      {% endif %}
+
+      <div class="certificate-header">
+        <img src="{{ template_data.main_data.logo_photo }}" />
+        <h2>{{ _("Trade License Certificate") }}</h2>
+        <p style="font-size:11px;">{{ _(template_data.main_data.sub_title) }}</p>
+        <h2 style="font-size:11px; font-weight:600;">{{ _(template_data.main_data.ulb_name) }}</h2>
+        <h3 style="font-size:11px; font-family:serif;">{{ template_data.main_data.fiscal_year }}</h3>
+      </div>
+
+     <table class="certificate-table-top">
+          <tr>
+            <th class="font-heading" style="width: 16%;">{{ _("Firm Name") }}</th>
+            <th class="font-heading" style="width: 16%;">{{ _("Registration Number") }}</th>
+            <th class="font-heading" style="width: 16%;">{{ _("License Validity") }}</th>
+          </tr>
+          <tr>
+            <td class="font-value" style="width: 16%;">{{ template_data.main_data.firm_name }}</td>
+            <td class="font-value" style="width: 16%;">{{ template_data.main_data.registration_number }}</td>
+            <td class="font-value" style="width: 16%;">{{ _("From") }} {{ template_data.main_data.license_validity_from }} {{ _("To") }} {{ template_data.main_data.license_validity_to }}</td>
+          </tr>
+        </table>
+
+      <table class="certificate-table">
+        <tr>
+          <th>Applicant Name</th><td>{{ template_data.main_data.applicant_name }}</td>
+          <th>Application Date</th><td>{{ template_data.main_data.date }}</td>
+        </tr>
+        <tr>
+          <th>{{ template_data.main_data.relation }}</th><td>{{ template_data.main_data.father_name }}</td>
+          <th>Serial No.</th><td>{{ template_data.main_data.license_number }}</td>
+        </tr>
+        <tr>
+          <th>Firm Type</th><td>{{ template_data.main_data.firm_type }}</td>
+          <th>Trade Type</th><td>{{ template_data.main_data.trade_type }}</td>
+        </tr>
+        <tr>
+          <th>Zone</th><td>{{ template_data.main_data.zone }}</td>
+          <th>Ward</th><td>{{ template_data.main_data.ward }}</td>
+        </tr>
+        <tr>
+          <th>Address</th>
+          <td colspan="3">{{ template_data.main_data.address }}</td>
+        </tr>
+        <tr>
+          <th>Total Fee</th>
+          <td colspan="3">₹{{ template_data.main_data.license_fee }}</td>
+        </tr>
+
+         {% if template_data.main_data.partner_details|length > 0 %}
+
+          {% set total_partners = template_data.main_data.partner_details|length %}
+
+          {% for partner in template_data.main_data.partner_details %}
+
+          {% if loop.index0 % 2 == 0 %}
+
+          <tr>
+
+            {% endif %}
+
+            <th style="width: 25%;">{{ _("Joint Partner ") }}{{ loop.index }}</th>
+
+            <td style="width: 25%;">{{ partner.partner_name }}</td>
+
+            {% if loop.index0 % 2 == 1 or loop.last %}
+
+            {% if loop.last and total_partners % 2 != 0 %}
+
+            <th style="width: 25%;"></th>
+
+            <td style="width: 25%;"></td>
+
+            {% endif %}
+
+          </tr>
+
+          {% endif %}
+
+          {% endfor %}
+
+          {% endif %}
+      </table>
+
+      <h5 style="font-weight:600; margin-top:10px;">TRADE TYPE</h5>
+
+      <table class="certificate-table-item">
+        <tr>
+          <th>Item Code</th>
+          <th>Description</th>
+          <th>Description in Hindi</th>
+          <th>Quantity</th>
+          <th>Rate</th>
+          <th>Amount</th>
+        </tr>
+        {% for item in template_data.table_data %}
+        {% if loop.index <= 4 %}
+        <tr>
+          <td>{{ item.item_code }}</td>
+          <td>{{ item.description }}</td>
+          <td>{{ item.description_in_hindi }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>{{ item.rate }}</td>
+          <td>{{ item.total_amount }}</td>
+        </tr>
+        {% endif %}
+        {% endfor %}
+      </table>
+         {% if template_data.table_data|length <= 4 %}
+      <!-- NOTES -->
+      <br/>
+      <div class="notes">
+        <p><b>Notes:</b></p>
+       
+        <ol>
+           <li>The license must be presented upon inspection by the authorized officer of the Municipal Corporation.</li>
+            <li>It is mandatory to obtain a new license in case of a change in the location or name of the business.</li>
+            <li>The license is issued only where the policy/rules/regulations of the concerned policy/council permit it.</li>
+            <li>Essential information/documents will be considered missing, and appropriate legal action will be taken if they are not provided.</li>
+            <li>The department will not be responsible for any disputes related to rent, guarantee, and ownership.</li>
+            <li>If the business is closed, the license/cancellation application must be submitted; otherwise, it will be mandatory.</li>
+            <li>Compliance with rules and instructions issued from time to time by the administration and the department is mandatory.</li>
+            <li>The conditions for compliance with the applicable laws/regulations on the licensed business are issued from time to time.</li>
+            <li>The license is issued subject to compliance with the provisions of the relevant laws of the Cigarettes and Other Tobacco Products Act, 2003,
+                and the Smoke-Free Public Places Rules, 2008.</li>
+        </ol>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="footer">
+        <div class="qr-code">
+          <img src="{{ template_data.main_data.qr_code }}" />
+        </div>
+
+        <div class="footer-text">
+          <div class="sign-box"></div>
+          <p>E-sign</p>
+          <p>{{ _("Licensing Officer") }}</p>
+          <p>{{ _(template_data.main_data.ulb_name) }}</p>
+        </div>
+      </div>
+       {% endif %}
+    </div>
+  </div>
+
+  {% if template_data.table_data|length > 4 %}
+  <!-- SECOND PAGE (only for extra trade items) -->
+  <div class="page-container">
+    <div class="certificate">
+
+      <h3 style="font-weight:600;">TRADE TYPE (CONTINUED)</h3>
+
+      <table class="certificate-table-item">
+        <tr>
+          <th>Item Code</th>
+          <th>Description</th>
+          <th>Description in Hindi</th>
+          <th>Quantity</th>
+          <th>Rate</th>
+          <th>Amount</th>
+        </tr>
+        {% for item in template_data.table_data %}
+        {% if loop.index > 4 %}
+        <tr>
+          <td>{{ item.item_code }}</td>
+          <td>{{ item.description }}</td>
+          <td>{{ item.description_in_hindi }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>{{ item.rate }}</td>
+          <td>{{ item.total_amount }}</td>
+        </tr>
+        {% endif %}
+        {% endfor %}
+      </table>
+
+       <!-- NOTES -->
+      <br/>
+      <div class="notes">
+        <p><b>Notes:</b></p>
+        <ol>
+          <li>The license must be presented upon inspection by the authorized officer of the Municipal Corporation.</li>
+            <li>It is mandatory to obtain a new license in case of a change in the location or name of the business.</li>
+            <li>The license is issued only where the policy/rules/regulations of the concerned policy/council permit it.</li>
+            <li>Essential information/documents will be considered missing, and appropriate legal action will be taken if they are not provided.</li>
+            <li>The department will not be responsible for any disputes related to rent, guarantee, and ownership.</li>
+            <li>If the business is closed, the license/cancellation application must be submitted; otherwise, it will be mandatory.</li>
+            <li>Compliance with rules and instructions issued from time to time by the administration and the department is mandatory.</li>
+            <li>The conditions for compliance with the applicable laws/regulations on the licensed business are issued from time to time.</li>
+            <li>The license is issued subject to compliance with the provisions of the relevant laws of the Cigarettes and Other Tobacco Products Act, 2003,
+                and the Smoke-Free Public Places Rules, 2008.</li>
+        </ol>
+      </div>
+
+      <div class="footer">
+        <div class="qr-code"><img src="{{ template_data.main_data.qr_code }}"></div>
+        <div class="footer-text">
+          <div class="sign-box"></div>
+          <p>E-sign</p>
+          <p>{{ _("Licensing Officer") }}</p>
+          <p>{{ _(template_data.main_data.ulb_name) }}</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  {% endif %}
+
+</body>
+</html>

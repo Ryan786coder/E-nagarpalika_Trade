@@ -1,0 +1,120 @@
+<html>
+<head>
+    <style>
+        @media print {
+            body {
+                font-family: Arial, sans-serif;
+                margin: 0;
+                padding: 20px;
+                font-size: 12px;
+            }
+            #header {
+                background: #D8BFD8;
+                padding: 10px;
+                text-align: center;
+                margin-bottom: 20px;
+                font-size: 20px;
+                border-radius: 5px;
+            }
+            .table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 20px;
+            }
+            .table th, .table td {
+                border: 1px solid #000;
+                text-align: center;
+                padding: 8px;
+                font-size: 12px;
+            }
+            .table th {
+                background-color: #f2f2f2;
+                font-weight: bold;
+            }
+        }
+        .clearfix::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+        .ledger-header {
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .logo-cell img {
+            max-width: 60px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <table style="width: 100%;">
+        <tr>
+            <th colspan="2" class="ledger-header">
+                <div class="logo-cell">
+                    <img src="{{logo_url}}" alt="{{ _('Logo') }}">
+                </div>
+            </th>
+        </tr>
+        <tr>
+            <td style="text-align: center; font-size: 24px; font-weight: bold;">
+                {{ _("{0} : {1}").format(ulb, ulb_name) }}
+            </td>
+        </tr>
+
+        <tr>
+            <td style="text-align: center;">
+                {% if from_date and to_date %}
+                    {{ _("MIS Report from {0} to {1}").format(frappe.utils.formatdate(from_date, "dd-MM-yyyy"), frappe.utils.formatdate(to_date, "dd-MM-yyyy")) }}
+                {% elif from_date %}
+                    {{ _("MIS Report for {0}").format(frappe.utils.formatdate(from_date, "dd-MM-yyyy")) }}
+                {% elif to_date %}
+                    {{ _("MIS Report till {0}").format(frappe.utils.formatdate(to_date, "dd-MM-yyyy")) }}
+                {% else %}
+                    {{ _("MIS Report") }}
+                {% endif %}
+            </td>
+        </tr>
+
+
+        <tr>
+            <td style="text-align: right; font-size: 10px;">
+                {{ _("Report Date and time {0}").format(date_time) }}
+            </td>
+        </tr>
+    </table>
+
+    <p id="header">{{ _('Zone-wise Collection MIS Report') }}</p>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>{{ _('S. No.') }}</th>
+                <th>{{ _('Zone') }}</th>
+                <th>{{ _('Receipt Count') }}</th>
+                <th>{{ _('Total Collection') }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in results %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ _(row.zone) if row.zone else '' }}</td>
+                <td>{{ row.count or 0 }}</td>
+                <td>{{ frappe.format_value(row.amount or 0.0, "Currency", currency="INR") if row.amount else frappe.format_value(0.0, "Currency", currency="INR") }}</td>
+            </tr>
+            {% endfor %}
+            {% if results %}
+            <tr style="font-weight: bold;">
+                <td colspan="2">{{ _('Grand Total') }}</td>
+                <td>{{ results|sum(attribute='count') or 0 }}</td>
+                <td>{{ frappe.format_value(results|sum(attribute='amount') or 0.0, "Currency", currency="INR") }}</td>
+            </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+ "content": null,
+ "creation": "2025-04-16 13:24:57.260982",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 0,
+ "modified": "2025-04-16 13:36:09.755637",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "tl-cheque-payment-status",
+ "owner": "Administrator",
+ "page_name": "tl-cheque-payment-status",
+ "roles": [
+  {
+   "role": "Trade Admin"
+  },
+  {
+   "role": "Trade Clerk"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Cheque Status"
+}

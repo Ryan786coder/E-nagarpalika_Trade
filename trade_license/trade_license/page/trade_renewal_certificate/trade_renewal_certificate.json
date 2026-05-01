@@ -1,0 +1,32 @@
+{
+ "content": null,
+ "creation": "2025-03-25 18:56:45.951599",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 9,
+ "modified": "2026-01-20 18:25:09.841020",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "trade-renewal-certificate",
+ "owner": "Administrator",
+ "page_name": "trade-renewal-certificate",
+ "roles": [
+  {
+   "role": "Trade Admin"
+  },
+  {
+   "role": "Trade HOD"
+  },
+  {
+   "role": "Trade HOD - Chicken/Fish Vendor"
+  },
+  {
+   "role": "Trade Clerk"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Trade Renewal Certificate MIS"
+}

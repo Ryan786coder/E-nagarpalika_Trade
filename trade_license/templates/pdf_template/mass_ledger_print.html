@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ _("Detail Ledger Report") }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 15px 20px;
+            color: #333;
+            background-color: #f8f9fa;
+            font-size: 11px;
+            line-height: 1.4;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 4px;
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+            page-break-inside: avoid;
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            margin-top: -12px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .logo-container {
+            margin-right: 20px;
+            margin-bottom: -70px;
+        }
+        .header img {
+            max-height: 80px;
+            max-width: 80px;
+        }
+        .header-content {
+            flex-grow: 1;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        .header h2 {
+            margin: 3px 0 0 0;
+            font-size: 16px;
+            font-weight: 500;
+            color: #495057;
+        }
+        .details {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        .details th, .details td {
+            padding: 8px 10px;
+            border: 1px solid #dee2e6;
+            text-align: left;
+        }
+        .details th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: #495057;
+            width: 25%;
+        }
+        .section-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 15px 0 10px 0;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .ledger-summary {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0 15px 0;
+            table-layout: fixed;
+            page-break-inside: avoid;
+        }
+        .ledger-summary th {
+            background-color: #2c3e50;
+            color: white;
+            padding: 6px 4px;
+            text-align: center;
+            font-weight: 500;
+        }
+        .ledger-summary td {
+            padding: 5px 4px;
+            border: 1px solid #dee2e6;
+            text-align: right;
+        }
+        .ledger-summary tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        .highlight {
+            font-weight: 600;
+            color: #d9534f;
+        }
+        .summary-row {
+            background-color: #e9ecef !important;
+            font-weight: 600;
+        }
+        .footer {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #e0e0e0;
+            text-align: right;
+            color: #6c757d;
+            font-size: 10px;
+            page-break-inside: avoid;
+        }
+        @media print {
+            html, body {
+                margin: 0;
+                padding: 0;
+                background: white;
+                overflow: hidden;
+            }
+            .container {
+                padding: 10px;
+                box-shadow: none;
+                page-break-after: avoid;
+            }
+            .header,
+            .footer,
+            .ledger-summary,
+            .details {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-container">
+                <img src="{{ template_data.logo_photo if template_data.logo_photo else "" }}" alt="Logo">
+            </div>
+            <div class="header-content">
+                <h1>{{ _(template_data.doc.ulb_name) if template_data.doc.ulb_name else "" }}</h1>
+                <h2>{{ _("Ledger Report") }}</h2>
+            </div>
+        </div>
+
+        <div class="section-title">{{ _("Consumer Information") }}     
+            <span style="font-size: 14px; margin-left: 250px;">
+                {{ _("Report generated on") }}: {{ frappe.utils.formatdate(frappe.utils.now(), "dd-MM-yyyy") }}
+            </span>
+        </div>
+        <table class="details">
+            <tr>
+                <th>{{ _("Registration Number") }}</th>
+                <td>{{ template_data.doc.registration_no }}</td>
+                <th>{{ _("Old Registration Number") }}</th>
+                <td>{{ template_data.doc.old_registration_no or "-" }}</td>
+            </tr>
+            <tr>
+                <th>{{ _("Registration Date") }}</th>
+                <td>{{ template_data.doc.registration_date }}</td>
+                <th>{{ _("Application Date") }}</th>
+                <td>{{ template_data.doc.application_date }}</td>
+            </tr>
+            <tr>
+                <th>{{ _("Owner's Name") }}</th>
+                <td>{{ template_data.doc.consumer_name }}</td>
+                <th>{{ _("Mobile") }}</th>
+                <td>{{ template_data.doc.mobile }}</td>
+            </tr>
+            <tr>
+                <th>{{ _("Firm Name") }}</th>
+                <td colspan="3">{{ template_data.doc.firm_name }}</td>
+                
+            </tr>
+            <tr>
+                <th>{{ _("Firm Address") }}</th>
+                <td colspan="3">{{ template_data.doc.consumer_address }}</td>
+            </tr>
+            <tr>
+                <th>{{ _("Item Details") }}</th>
+                <td colspan="3">{{ template_data.doc.item_map }}</td>
+            </tr>
+        </table>
+
+        <div class="section-title">{{ _("Financial Summary") }}</div>
+        {% set ns = namespace(total_due=0, total_paid=0) %}
+        <table class="ledger-summary">
+            <thead>
+                <tr>
+                    <th style="width: 8%;">{{ _("Year") }}</th>
+                    <th style="width: 8%;">{{ _("Fees") }}</th>
+                    <th style="width: 8%;">{{ _("Penalty") }}</th>
+                    <th style="width: 8%;">{{ _("Service") }}</th>
+                    <th style="width: 8%;">{{ _("Form") }}</th>
+                    <th style="width: 8%;">{{ _("Arrear") }}</th>
+                    <th style="width: 8%;">{{ _("Advance") }}</th>
+                    <th style="width: 8%;">{{ _("Total") }}</th>
+                    <th style="width: 8%;">{{ _("Paid") }}</th>
+                    <th style="width: 8%;">{{ _("Balance") }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in template_data.ledger_table %}
+                    {% set balance_due = (row.grand_total or 0) - (row.total_paid or 0) %}
+                    <tr>
+                        <td style="text-align: center;">{{ row.assessment_year or "-" }}</td>
+                        <td>{{ "{:,.2f}".format(row.item_fees or 0) }}</td>
+                        <td>{{ "{:,.2f}".format(row.penalty or 0) }}</td>
+                        <td>{{ "{:,.2f}".format(row.service_charge or 0) }}</td>
+                        <td>{{ "{:,.2f}".format(row.form_fees or 0) }}</td>
+                        <td>{{ "{:,.2f}".format(row.arrear_amount or 0) }}</td>
+                        <td>{{ "{:,.2f}".format(row.advance_amount or 0) }}</td>
+                        <td>{{ "{:,.2f}".format(row.grand_total or 0) }}</td>
+                        <td>{{ "{:,.2f}".format(row.total_paid or 0) }}</td>
+                        <td class="highlight">{{ "{:,.2f}".format(balance_due) or 0 }}</td>
+                    </tr>
+                    {% set ns.total_due = row.grand_total or 0 %}
+                    {% set ns.total_paid = row.total_paid or 0 %}
+                    {% set ns.balance_due = balance_due or 0 %}
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr class="summary-row">
+                    <td colspan="7" style="text-align: right;"><strong>{{ _("Total") }}</strong></td>
+                    <td><strong>{{ "{:,.2f}".format(ns.total_due or 0) }}</strong></td>
+                    <td><strong>{{ "{:,.2f}".format(ns.total_paid or 0) }}</strong></td>
+                    <td class="highlight"><strong>{{ "{:,.2f}".format(ns.balance_due or 0) }}</strong></td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <div class="footer">
+            {{ _("Generated by") }} {{ template_data.doc.ulb_name }}
+        </div>
+    </div>
+</body>
+</html>

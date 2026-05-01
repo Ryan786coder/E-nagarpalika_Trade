@@ -1,0 +1,104 @@
+<html>
+<head>
+    <style>      
+        @media print {
+            body {
+                font-family: Arial, sans-serif;
+                margin: 0;
+                padding: 20px;
+                font-size: 12px;
+            }
+            #header {
+                background: #D8BFD8;
+                padding: 10px;
+                text-align: center;
+                margin-bottom: 20px;
+                font-size: 20px;
+                border-radius: 5px;
+            }
+            .table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 20px;
+            }
+            .table th, .table td {
+                border: 1px solid #000;
+                text-align: center;
+                padding: 8px;
+                font-size: 12px;
+            }
+            .table th {
+                background-color: #f2f2f2;
+                font-weight: bold;
+            }
+        }
+        .highlight {
+            background-color: #FFB400;
+        }
+        .clearfix::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+        .ledger-header {
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .logo-cell img {
+            max-width: 60px; /* Slightly smaller logo for better spacing */
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+        
+    </style>
+</head>
+<body>
+    <table style="width: 100%;">
+        <tr>
+            <th colspan="2" class="ledger-header">
+                <div class="logo-cell">
+                <img src="{{ logo_url }}" alt="Logo">
+                </div>
+            </th>
+        </tr>
+        <tr>
+            <td style="text-align: center;font-size: 24px;font-weight: bold;">{{ulb}}</td>
+        </tr>
+        <tr>
+            <td>{{ "MIS For {} to {}".format(start_date, end_date) }}</td>
+        </tr>
+    </table>
+            
+    <p id="header">{{ _('Ward Wise Demand VS Collection Report') }}</p>
+    {% if title == "demand and collection" %}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>{{ _('S. NO.') }}</th>
+                <th>{{ _('Ward') }}</th>
+                <th>{{ _('Total Traders') }}</th>
+                <th>{{ _('Total Demand') }}</th>
+                <th>{{ _('Total Collection') }}</th>
+                <th>{{ _('Total Arrears') }}</th>
+                <th>{{ _('Toatl Net Balance') }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for transaction in transactions %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ transaction.ward or '' }}</td>
+                <td>{{ transaction.total_traders or 0 }}</td>
+                <td>{{ transaction.total_demand or 0 }}</td>
+                <td>{{ transaction.total_collection or 0}}</td>
+                <td>{{ transaction.total_arrears or 0 }}</td>
+                <td>{{ transaction.total_net_balance or 0 }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>  
+    {% endif %}
+</body>
+</html>

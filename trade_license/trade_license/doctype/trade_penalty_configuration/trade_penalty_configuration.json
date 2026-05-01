@@ -1,0 +1,81 @@
+{
+ "actions": [],
+ "autoname": "field:trade_penalty_config_name",
+ "creation": "2025-02-14 14:35:58.043624",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "ulb",
+  "trade_penalty_config_name",
+  "column_break_gycp",
+  "ulb_name",
+  "trade_penalty_section",
+  "penalty_details"
+ ],
+ "fields": [
+  {
+   "fieldname": "ulb",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "ULB",
+   "options": "ULB",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "column_break_gycp",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "ulb.ulb_name",
+   "fieldname": "ulb_name",
+   "fieldtype": "Data",
+   "label": "ULB Name"
+  },
+  {
+   "fieldname": "trade_penalty_section",
+   "fieldtype": "Section Break",
+   "label": "Trade Penalty"
+  },
+  {
+   "fieldname": "penalty_details",
+   "fieldtype": "Table",
+   "label": "Penalty Details",
+   "options": "Trade Penalty Details"
+  },
+  {
+   "fetch_from": "ulb.ulb_code",
+   "fieldname": "trade_penalty_config_name",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Trade Penalty Config Name",
+   "read_only": 1,
+   "unique": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-05-09 16:04:10.497257",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "Trade Penalty Configuration",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade HOD",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

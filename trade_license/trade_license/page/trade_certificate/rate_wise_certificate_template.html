@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Trade License Certificate</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #fff;
+      font-family: "Inter", sans-serif;
+      padding: 20px;
+      padding-top: 0px;
+    }
+
+    .page-container {
+  position: relative;
+  width: 100%;
+  max-width: 650px;
+  height: 1000px; /* Set a fixed height if needed */
+  margin: 0 auto 20px;
+  padding: 40px;
+  background: url("{{ template_data.main_data.borderimage }}");
+  background-repeat: no-repeat;
+  background-size: 650px 1000px; /* Set fixed background size */
+  background-position: center;
+  page-break-after: always;
+  overflow: hidden;
+  border: 1px solid #000;
+}
+
+    .page-container.single-page {
+      page-break-after: auto;
+    }
+
+    .page-container:last-child {
+      page-break-after: auto;
+    }
+
+    .certificate-content {
+      position: relative;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .certificate {
+      background: #fff;
+      width: 100%;
+      padding: 10px;
+      min-height: 900px;
+      position: relative;
+      border-radius: 80px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .single-page .certificate {
+      min-height: auto;
+    }
+
+    .certificate-header {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .certificate-header img {
+      width: 60px;
+      height: 60px;
+    }
+
+    .certificate-header h2 {
+      margin: 5px 0;
+      font-size: 18px;
+    }
+
+    .certificate-header p {
+      font-size: 12px;
+      margin: 2px 0;
+    }
+
+    .certificate-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    .certificate-table th,
+    .certificate-table td {
+      padding: 4px;
+      text-align: left;
+      font-size: 12px;
+    }
+
+    .certificate-table th {
+      background: #ffffff;
+    }
+
+    .certificate-table-top {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 5px;
+      background-color: #F2F3F4;
+      border-top: 1px solid #000;
+      border-bottom: 1px solid #000;
+    }
+
+    .certificate-table-top th,
+    .certificate-table-top td {
+      text-align: center;
+      font-size: 12px;
+      background-color: rgb(231, 231, 231);
+      padding: 4px 2px;
+    }
+
+    .certificate-table-top th {
+      padding-top: 5px;
+    }
+
+    .certificate-table-top td {
+      padding-bottom: 8px;
+    }
+
+    .certificate-table-item {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    .certificate-table-item th {
+      background-color: rgb(255, 255, 255);
+      border-top: 2px solid black;
+      border-bottom: 2px solid black;
+      padding: 6px;
+      text-align: left;
+      font-size: 12px;
+      color: rgb(0, 0, 0);
+    }
+
+    .certificate-table-item td {
+      border-bottom: 1px solid black;
+      padding: 6px;
+      font-size: 12px;
+    }
+    .sign-box {
+  width: 120px;     /* width of the box */
+  height: 40px;    /* height of the box */
+  border: 1px solid #000;  /* black border */
+  background-color: #f9f9f9; /* light background */
+      margin-right: 0px;
+      margin-left: 75px;
+ 
+  font-size: 14px;
+  color: #333;
+}
+    .notes {
+      font-size: 8px;
+      margin-top: 15px;
+    }
+
+    .notes ol {
+      padding-left: 20px;
+      margin: 5px 0;
+    }
+  
+    .footer {
+      width: 100%;
+      overflow: hidden;
+      margin-top: auto;
+      margin-bottom: 10px;
+      padding-top: 20px;
+    }
+    
+    .qr-code {
+      float: left;
+      width: 45%;
+      margin-top: 30px;
+    }
+    
+    .qr-code img {
+      height: 80px;
+      width: 80px;
+    }
+    
+    .footer-text {
+      float: right;
+      width: 50%;
+      text-align: center;
+      margin-top: 20px;
+      font-size: 12px;
+    }
+
+    .font-heading {
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .font-value {
+      font-weight: 400;
+      font-size: 13px;
+    }
+
+    .bottom-text {
+      margin-top: 0px;
+    }
+
+    .second-page-content {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .table-container {
+      flex-grow: 1;
+    }
+    	.bottom-footer{
+		  position: absolute;
+		bottom: 0;
+		width: 100%;
+		left: 7px;
+	}
+  .sign-box {
+    width: 150px;    
+    height: 100px;     
+    border: 1px solid #000;  
+    background-color: #f9f9f9; 
+    margin-right: 0px;
+    margin-left: 75px;
+    font-size: 14px;
+    color: #333;
+  }
+    @media (max-width: 700px) {
+      .page-container {
+        padding: 30px;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .page-container {
+        padding: 20px;
+      }
+      
+      .certificate {
+        padding: 10px;
+      }
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        padding-left: 13px;
+      }
+      .page-container {
+        margin: 0;
+        border: none;
+        border-radius: 0;
+      }
+      .certificate {
+        border-radius: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- First Page -->
+  <div class="page-container ">
+    <div class="certificate-content">
+      <div class="certificate">
+        {% if template_data.main_data.owner_photo %}
+        <img src="{{ template_data.main_data.owner_photo }}" alt="Profile Picture"
+            style="position: absolute; top: 32px; right: 20px; height: 100px; width: 90px; border: 0px solid #ffffff; z-index: 5;" />
+        {% endif %}
+        
+        <div class="certificate-header">
+          <img src="{{ template_data.main_data.logo_photo }}" alt="Logo">
+          <h2>{{ _("Trade License Certificate") }}</h2>
+          <p style="font-weight: 400; font-size: 11px;">{{ _(template_data.main_data.sub_title) }}</p>
+          <p>
+            <h2 style="font-weight: 600; font-size: 13px;">{{ _(template_data.main_data.ulb_name) }}</h2> 
+            <h3 style="font-family: serif; font-weight: 400; font-size: 13px;">{{ template_data.main_data.fiscal_year }}</h3>
+          </p>
+        </div>
+
+        <table class="certificate-table-top">
+          <tr>
+            <th class="font-heading" style="width: 16%;">{{ _("Firm Name") }}</th>
+            <th class="font-heading" style="width: 16%;">{{ _("Registration Number") }}</th>
+            <th class="font-heading" style="width: 16%;">{{ _("License Validity") }}</th>
+          </tr>
+          <tr>
+            <td class="font-value" style="width: 16%;">{{ template_data.main_data.firm_name }}</td>
+            <td class="font-value" style="width: 16%;">{{ template_data.main_data.registration_number }}</td>
+            <td class="font-value" style="width: 16%;">{{ _("From") }} {{ template_data.main_data.license_validity_from }} {{ _("To") }} {{ template_data.main_data.license_validity_to }}</td>
+          </tr>
+        </table>
+
+        <table class="certificate-table" style="width: 100%;">
+          <tr>
+            <th style="width: 25%;">{{ _("Applicant Name") }}</th>
+            <td style="width: 25%;">{{ template_data.main_data.applicant_name }}</td>
+            <th style="width: 25%;">{{ _("Application Date") }}</th>
+            <td style="width: 25%;">{{ template_data.main_data.date }}</td>
+          </tr>
+          <tr>
+            <th style="width: 25%;">{{ template_data.main_data.relation }}</th>
+            <td style="width: 25%;">{{ template_data.main_data.father_name }}</td>
+            <th style="width: 25%;">{{ _("Serial No.") }}</th>
+            <td style="width: 25%;">{{ template_data.main_data.license_number }}</td>
+          </tr>
+          <tr>
+            <th style="width: 25%;">{{ _("Firm Type") }}</th>
+            <td style="width: 25%;">{{ template_data.main_data.firm_type }}</td>
+            <th style="width: 25%;">{{ _("Trade Type") }}</th>
+            <td style="width: 25%;">{{ template_data.main_data.trade_type }}</td>
+          </tr>
+          <tr>
+            <th style="width: 25%;">{{ _("Zone") }}</th>
+            <td style="width: 25%;">{{ template_data.main_data.zone }}</td>
+            <th style="width: 25%;">{{ _("Ward") }}</th>
+            <td style="width: 25%;">{{ template_data.main_data.ward }}</td>
+          </tr>
+          <tr>
+            <th style="width: 25%;">{{ _("Total Fee") }}</th>
+            <td style="width: 25%;">₹{{ template_data.main_data.license_fee }}</td>
+            <th style="width: 25%;">{{ _("Address") }}</th>
+            <td style="width: 55%;">{{ template_data.main_data.address }}</td>
+          </tr>
+          {% if template_data.main_data.partner_details|length > 0 %}
+          {% set total_partners = template_data.main_data.partner_details|length %}
+          {% for partner in template_data.main_data.partner_details %}
+          {% if loop.index0 % 2 == 0 %}
+          <tr>
+            {% endif %}
+            <th style="width: 25%;">{{ _("Joint Partner ") }}{{ loop.index }}</th>
+            <td style="width: 25%;">{{ partner.partner_name }}</td>
+            {% if loop.index0 % 2 == 1 or loop.last %}
+            {% if loop.last and total_partners % 2 != 0 %}
+            <th style="width: 25%;"></th>
+            <td style="width: 25%;"></td>
+            {% endif %}
+          </tr>
+          {% endif %}
+          {% endfor %}
+          {% endif %}
+        </table>
+
+        <h3 class="font-heading">{{ _("TRADE TYPE") }}</h3>
+        <table class="certificate-table-item">
+          <tr>
+            <th class="font-heading">{{ _("Firm Size (sq ft)") }}</th>
+            <th class="font-heading">{{ _("Trade Firm Type") }}</th>
+            <th class="font-heading">{{ _("Form Fees") }}</th>
+            <th class="font-heading">{{ _("Rate as per Firm Type") }}</th>
+            <th class="font-heading">{{ _("Total Amount") }}</th>
+          </tr>
+          {% for rate_table in template_data.table_data %}
+            <tr>
+              <td class="font-value">{{ rate_table.firm_size_in_sq_feet }}</td>
+              <td class="font-value">{{ rate_table.trade_firm_type }}</td>
+              <td class="font-value">{{ rate_table.form_fees }}</td>
+              <td class="font-value">{{ rate_table.firm_type_wise_rate }}</td>
+              <td class="font-value">{{ rate_table.total_amount }}</td>
+            </tr>
+          {% endfor %}
+        </table>
+
+      
+          <div class="notes bottom-footer" style="margin-bottom: 170px; padding-left: 15px;" >
+            <p><b>{{ _("Notes:") }}</b></p>
+            <ol>
+              <li>{{ _("The license must be presented upon inspection by the authorized officer of the Municipal Corporation.") }}</li>
+              <li>{{ _("It is mandatory to obtain a new license in case of a change in the location or name of the business.") }}</li>
+              <li>{{ _("The license is issued only where the policy/rules/regulations of the concerned policy/council permit it.") }}</li>
+              <li>{{ _("Essential information/documents will be considered missing, and appropriate legal action will be taken if they are not provided.") }}</li>
+              <li>{{ _("The department will not be responsible for any disputes related to rent, guarantee, and ownership.") }}</li>
+              <li>{{ _("If the business is closed, the license/cancellation application must be submitted; otherwise, it will be mandatory.") }}</li>
+              <li>{{ _("Compliance with rules and instructions issued from time to time by the administration and the department is mandatory.") }}</li>
+              <li>{{ _("The conditions for compliance with the applicable laws/regulations on the licensed business are issued from time to time.") }}</li>
+              <li>{{ _("The license is issued subject to compliance with the provisions of the relevant laws of the Cigarettes and Other Tobacco Products Act, 2003, <br> and the Smoke-Free Public Places Rules, 2008.") }}</li>
+            </ol>
+          </div>
+
+            <div class="footer bottom-footer"style="margin-left: 15px;" >
+            <div class="qr-code">
+              <img src="{{ template_data.main_data.qr_code }}" alt="qrcode">
+            </div>
+            <div class="footer-text">
+              <div class="sign-box"></div>
+              <p>E-sign</p>
+              <p>{{ _("Licensing Officer") }}</p>
+              <p>{{ _(template_data.main_data.ulb_name) }}</p>
+            </div>
+          </div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+</body>
+</html>

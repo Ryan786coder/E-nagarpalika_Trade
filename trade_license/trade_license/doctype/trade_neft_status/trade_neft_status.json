@@ -1,0 +1,179 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:NEFT-RTGS-DD-{###########}",
+ "creation": "2025-12-23 12:52:09.181815",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "payment_mode",
+  "column_break_cerd",
+  "payment_date",
+  "column_break_krld",
+  "user_id",
+  "column_break_qpst",
+  "trade_registration_id",
+  "column_break_jdic",
+  "reference_number",
+  "section_break_lvwp",
+  "column_break_dcrh",
+  "column_break_vtnw",
+  "column_break_mrgk",
+  "download_button",
+  "section_break_fkhw",
+  "payment_details",
+  "section_break_vqhi",
+  "column_break_omzf",
+  "column_break_vwxp",
+  "column_break_emhy",
+  "button_html"
+ ],
+ "fields": [
+  {
+   "fieldname": "payment_date",
+   "fieldtype": "Data",
+   "label": "Payment Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_cerd",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "user_id",
+   "fieldtype": "Data",
+   "label": "User ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_krld",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "trade_registration_id",
+   "fieldtype": "Data",
+   "label": "Trade Registration ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_qpst",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "payment_mode",
+   "fieldtype": "Data",
+   "label": "Payment Mode",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_fkhw",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "payment_details",
+   "fieldtype": "Table",
+   "label": "Payment Details",
+   "options": "Trade NEFT Collection Details"
+  },
+  {
+   "fieldname": "section_break_vqhi",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_omzf",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_vwxp",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_emhy",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "button_html",
+   "fieldtype": "HTML"
+  },
+  {
+   "fieldname": "section_break_lvwp",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_dcrh",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_vtnw",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_mrgk",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "download_button",
+   "fieldtype": "HTML"
+  },
+  {
+   "fieldname": "column_break_jdic",
+   "fieldtype": "Column Break",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reference_number",
+   "fieldtype": "Data",
+   "label": "Reference Number",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-12-23 17:15:53.768913",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "Trade NEFT Status",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade Clerk",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade Admin",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

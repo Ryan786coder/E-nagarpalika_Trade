@@ -1,0 +1,26 @@
+{
+ "content": null,
+ "creation": "2025-03-21 13:24:01.940243",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 18,
+ "modified": "2025-05-27 14:26:55.253491",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "trade-modify-arrears",
+ "owner": "Administrator",
+ "page_name": "trade-modify-arrears",
+ "roles": [
+  {
+   "role": "Trade Admin"
+  },
+  {
+   "role": "Trade HOD"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Trade Modify Arrears"
+}

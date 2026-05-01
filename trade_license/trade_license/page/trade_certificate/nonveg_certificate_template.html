@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Trade License Certificate</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+ 
+    body {
+      background-color: #fff;
+      font-family: "Inter", sans-serif;
+      padding: 20px;
+      padding-top: 0px;
+    }
+ 
+    .page-container {
+      position: relative;
+      width: 100%;
+      max-width: 650px;
+      height: 1000px;
+      margin: 0 auto 20px;
+      padding: 40px;
+      background: url("{{ template_data.main_data.borderimage }}");
+      background-repeat: no-repeat;
+      background-size: 650px 1000px;
+      background-position: center;
+      page-break-after: always;
+      overflow: hidden;
+      border: 1px solid #000;
+    }
+ 
+    .page-container.notes-page {
+      page-break-before: always;
+    }
+ 
+    .page-container:last-child {
+      page-break-after: auto;
+    }
+ 
+    .certificate-content {
+      position: relative;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+ 
+    .certificate {
+      background: #fff;
+      width: 100%;
+      padding: 10px;
+      min-height: 900px;
+      position: relative;
+      border-radius: 80px;
+      display: flex;
+      flex-direction: column;
+    }
+ 
+    .certificate-header {
+      text-align: center;
+      margin-top: 35px;
+    }
+ 
+    .certificate-header img {
+      width: 60px;
+      height: 60px;
+    }
+ 
+    .certificate-header h2 {
+      margin: 5px 0;
+      font-size: 18px;
+    }
+ 
+    .certificate-header p {
+      font-size: 12px;
+      margin: 2px 0;
+    }
+ 
+    .certificate-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+ 
+    .certificate-table th,
+    .certificate-table td {
+      padding: 4px;
+      text-align: left;
+      font-size: 12px;
+    }
+ 
+    .certificate-table th {
+      background: #ffffff;
+    }
+ 
+    .certificate-table-top {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 5px;
+      background-color: #F2F3F4;
+      border-top: 1px solid #000;
+      border-bottom: 1px solid #000;
+    }
+ 
+    .certificate-table-top th,
+    .certificate-table-top td {
+      text-align: center;
+      font-size: 12px;
+      background-color: rgb(231, 231, 231);
+      padding: 4px 2px;
+    }
+ 
+    .certificate-table-top th {
+      padding-top: 5px;
+    }
+ 
+    .certificate-table-top td {
+      padding-bottom: 8px;
+    }
+ 
+    .certificate-table-item {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+ 
+    .certificate-table-item th {
+      background-color: rgb(255, 255, 255);
+      border-top: 2px solid black;
+      border-bottom: 2px solid black;
+      padding: 6px;
+      text-align: left;
+      font-size: 12px;
+      color: rgb(0, 0, 0);
+    }
+ 
+    .certificate-table-item td {
+      border-bottom: 1px solid black;
+      padding: 6px;
+      font-size: 12px;
+    }
+ 
+    .sign-box {
+      width: 150px;    
+      height: 100px;     
+      border: 1px solid #000;  
+      background-color: #f9f9f9;
+      margin-right: 0px;
+      margin-left: 75px;
+      font-size: 14px;
+      color: #333;
+    }
+ 
+    .notes {
+      font-size: 8px;
+      margin-top: 15px;
+    }
+ 
+    .notes ol {
+      padding-left: 20px;
+      margin: 5px 0;
+    }
+  
+    .footer {
+      width: 100%;
+      overflow: hidden;
+      margin-top: auto;
+      margin-bottom: 10px;
+      padding-top: 20px;
+    }
+    
+    .qr-code {
+      float: left;
+      width: 45%;
+      margin-top: 30px;
+    }
+    
+    .qr-code img {
+      height: 80px;
+      width: 80px;
+    }
+    
+    .footer-text {
+      float: right;
+      width: 50%;
+      text-align: center;
+      margin-top: 20px;
+      font-size: 12px;
+    }
+ 
+    .font-heading {
+      font-weight: 600;
+      font-size: 13px;
+    }
+ 
+    .font-value {
+      font-weight: 400;
+      font-size: 13px;
+    }
+ 
+    .bottom-text {
+      margin-top: 0px;
+    }
+ 
+    .second-page-content {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+ 
+    .table-container {
+      flex-grow: 1;
+    }
+ 
+    .notes-footer {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      left: 0;
+      padding: 0 40px;
+    }
+ 
+    @media (max-width: 700px) {
+      .page-container {
+        padding: 30px;
+      }
+    }
+ 
+    @media (max-width: 500px) {
+      .page-container {
+        padding: 20px;
+      }
+      
+      .certificate {
+        padding: 10px;
+      }
+    }
+ 
+    @media print {
+      body {
+        padding: 0;
+        padding-left: 13px;
+      }
+      .page-container {
+        margin: 0;
+        border: none;
+        border-radius: 0;
+      }
+      .certificate {
+        border-radius: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+ 
+  <div class="page-container">
+    <div class="certificate-content">
+      <div class="certificate">
+        {% if template_data.main_data.owner_photo %}
+        <img src="{{ template_data.main_data.owner_photo }}" alt="Profile Picture"
+            style="position: absolute; top: 32px; right: 20px; height: 100px; width: 90px; border: 0px solid #ffffff; z-index: 5;" />
+        {% endif %}
+        
+        <div class="certificate-header">
+          <img src="{{ template_data.main_data.logo_photo }}" alt="Logo">
+          <h2>{{ _("Trade License Certificate") }}</h2>
+          <p style="font-weight: 300; font-size: 11px;">{{ _("Exercising the powers conferred by the Madhya Pradesh Municipal Corporation .") }}</p>
+          <p style="font-weight: 300; font-size: 11px;">{{ _("Act, 1956 , the Municipal Corporation grants licenses for meat sale subject to the following conditions") }}</p>
+          <p style="font-weight: 300; font-size: 11px;">{{ _("under the Meat Sale By-laws, 1969.") }}</p>
+          <p>
+            <h2 style="font-weight: 600; font-size: 13px;">{{ _(template_data.main_data.ulb_name) }}</h2>
+            <h3 style="font-family: serif; font-weight: 400; font-size: 13px;">{{ template_data.main_data.fiscal_year }}</h3>
+          </p>
+        </div>
+ 
+        <table class="certificate-table-top">
+          <tr>
+            <th class="font-heading" style="width: 16%;">{{ _("Firm Name") }}</th>
+            <th class="font-heading" style="width: 16%;">{{ _("Registration Number") }}</th>
+            <th class="font-heading" style="width: 16%;">{{ _("License Validity") }}</th>
+          </tr>
+          <tr>
+            <td class="font-value" style="width: 16%;">{{ template_data.main_data.firm_name }}</td>
+            <td class="font-value" style="width: 16%;">{{ template_data.main_data.registration_number }}</td>
+            <td class="font-value" style="width: 16%;">{{ _("From") }} {{ template_data.main_data.license_validity_from }} {{ _("To") }} {{ template_data.main_data.license_validity_to }}</td>
+          </tr>
+        </table>
+ 
+        <table class="certificate-table" style="width: 100%;">
+          <tr>
+            <th style="width: 25%;">{{ _("Applicant Name") }}</th>
+            <td style="width: 25%;">{{ template_data.main_data.applicant_name }}</td>
+            <th style="width: 25%;">{{ _("Application Date") }}</th>
+            <td style="width: 25%;">{{ template_data.main_data.date }}</td>
+          </tr>
+          <tr>
+            <th style="width: 25%;">{{ template_data.main_data.relation }}</th>
+            <td style="width: 25%;">{{ template_data.main_data.father_name }}</td>
+            <th style="width: 25%;">{{ _("Serial No.") }}</th>
+            <td style="width: 25%;">{{ template_data.main_data.license_number }}</td>
+          </tr>
+          <tr>
+            <th style="width: 25%;">{{ _("Firm Type") }}</th>
+            <td style="width: 25%;">{{ template_data.main_data.firm_type }}</td>
+            <th style="width: 25%;">{{ _("Trade Type") }}</th>
+            <td style="width: 25%;">{{ template_data.main_data.trade_type }}</td>
+          </tr>
+          <tr>
+            <th style="width: 25%;">{{ _("Zone") }}</th>
+            <td style="width: 25%;">{{ template_data.main_data.zone }}</td>
+            <th style="width: 25%;">{{ _("Ward") }}</th>
+            <td style="width: 25%;">{{ template_data.main_data.ward }}</td>
+          </tr>
+          <tr>
+            <th style="width: 25%;">{{ _("Total Fee") }}</th>
+            <td style="width: 25%;">₹{{ template_data.main_data.license_fee }}</td>
+            <th style="width: 25%;">{{ _("Address") }}</th>
+            <td style="width: 55%;">{{ template_data.main_data.address }}</td>
+          </tr>
+          {% if template_data.main_data.partner_details|length > 0 %}
+          {% set total_partners = template_data.main_data.partner_details|length %}
+          {% for partner in template_data.main_data.partner_details %}
+          {% if loop.index0 % 2 == 0 %}
+          <tr>
+            {% endif %}
+            <th style="width: 25%;">{{ _("Joint Partner ") }}{{ loop.index }}</th>
+            <td style="width: 25%;">{{ partner.partner_name }}</td>
+            {% if loop.index0 % 2 == 1 or loop.last %}
+            {% if loop.last and total_partners % 2 != 0 %}
+            <th style="width: 25%;"></th>
+            <td style="width: 25%;"></td>
+            {% endif %}
+          </tr>
+          {% endif %}
+          {% endfor %}
+          {% endif %}
+        </table>
+ 
+        <h3 class="font-heading">{{ _("TRADE TYPE") }}</h3>
+        <table class="certificate-table-item">
+          <tr>
+            <th class="font-heading">{{ _("Item Code") }}</th>
+            <th class="font-heading">{{ _("Description") }}</th>
+            <th class="font-heading">{{ _("Description in Hindi") }}</th>
+            <th class="font-heading">{{ _("Quantity") }}</th>
+            <th class="font-heading">{{ _("Rate") }}</th>
+            <th class="font-heading">{{ _("Amount") }}</th>
+          </tr>
+          {% for item in template_data.table_data %}
+          <tr>
+            <td class="font-value">{{ item.item_code }}</td>
+            <td class="font-value">{{ item.description }}</td>
+            <td class="font-value">{{ item.description_in_hindi }}</td>
+            <td class="font-value">{{ item.quantity }}</td>
+            <td class="font-value">{{ item.rate }}</td>
+            <td class="font-value">{{ item.total_amount }}</td>
+          </tr>
+          {% endfor %}
+        </table>
+      </div>
+    </div>
+  </div>
+ 
+ 
+  <div class="page-container notes-page">
+    <div class="certificate-content">
+      <div class="certificate">
+        <div class="certificate-header">
+          <img src="{{ template_data.main_data.logo_photo }}" alt="Logo">
+          <h2>{{ _("Trade License Certificate") }}</h2>
+          <p style="font-weight: 300; font-size: 11px;">{{ _("Exercising the powers conferred by the Madhya Pradesh Municipal Corporation .") }}</p>
+          <p style="font-weight: 300; font-size: 11px;">{{ _("Act, 1956 , the Municipal Corporation grants licenses for meat sale subject to the following conditions") }}</p>
+          <p style="font-weight: 300; font-size: 11px;">{{ _("under the Meat Sale By-laws, 1969.") }}</p>
+          <p>
+            <h2 style="font-weight: 600; font-size: 13px;">{{ _(template_data.main_data.ulb_name) }}</h2>
+            <h3 style="font-family: serif; font-weight: 400; font-size: 13px;">{{ template_data.main_data.fiscal_year }}</h3>
+          </p>
+        </div>
+           <table class="certificate-table-top">
+          <tr>
+            <th class="font-heading" style="width: 16%;">{{ _("License Number:") }} </th>
+            <th class="font-heading" style="width: 16%;">{{ _("Firm Name:") }}</th>
+            <th class="font-heading" style="width: 16%;">{{ _("Registration Number") }}</th>
+ 
+          </tr>
+          <tr>
+            <td class="font-value" style="width: 16%;">{{ template_data.main_data.license_number }}</td>
+            <td class="font-value" style="width: 16%;">{{ template_data.main_data.firm_name }}</td>
+            <td class="font-value" style="width: 16%;">{{ template_data.main_data.registration_number }}</td>
+ 
+          </tr>
+        </table>
+     
+ 
+        <div class="notes">
+          <p><b>{{ _("Notes:") }}</b></p>
+          <ol>
+            <li>{{ _("In addition to humans, no other animal whose meat is used for human consumption should be given any such food or substance that is not approved by health officials and has not been tested or permitted for use.") }}</li>
+            <li>{{ _("The slaughtering slab (counter-top), cutting tools, or any other place where meat is cut, as well as knives, scales, and other equipment used in connection with meat, must be thoroughly cleaned after use.") }}</li>
+            <li>{{ _("The licensee shall take all necessary measures to protect the meat from contamination by flies and other insects.") }}</li>
+            <li>{{ _("All surfaces, counters, chopping boards, knives, and other implements used for this purpose should be clean and tidy, and kept separate from other meat.") }}</li>
+            <li>{{ _("The licensee shall not sell any meat that is adulterated or contains any color or preservative.") }}</li>
+            <li>{{ _("The licensee shall comply with the instructions/guidelines given by the Municipal Corporation or other civic body officials from time to time for meat disposal.") }}</li>
+            <li>{{ _("The licensee shall not keep meat from both Jhatka and Halal methods at the same place in his shop/stall, nor shall he allow such an act.") }}</li>
+            <li>{{ _("No licensee shall keep any meat, bones, or other waste or furniture on the ground, and it should be kept at least 6 inches above the ground, along with proper arrangements for water/drainage.") }}</li>
+            <li>{{ _("The licensee shall not keep any animal remains, waste meat, or allow it to be kept in his shop.") }}</li>
+            <li>{{ _("The licensee shall keep his shop clean and tidy. It is mandatory to install black cloth/curtains in the shop. All types of waste generated from non-vegetarian establishments must be disposed of in a dustbin, and the disposal of meat waste should be done in a proper manner.") }}</li>
+            <li>{{ _("The licensee shall not allow any part of his shop or any part of it to be used by any person in an unhygienic manner.") }}</li>
+            <li>{{ _("The licensee shall not call by whistling or make any violent or abusive language.") }}</li>
+            <li>{{ _("The licensee shall maintain cleanliness of all types of waste generated during the above business and their proper disposal. (I will pay the central tax.)") }}</li>
+            <li>{{ _("The licensee shall again seek permission to convert into a residential/commercial or unapproved area from the competent authority or N.N.Pa.Ni") }}</li>
+            <li>{{ _("If there is any change in the place of business and trade name, the old license must be canceled and a new license must be obtained. In this case, the license will be canceled, which will not be optional.") }}</li>
+            <li>{{ _("If you have changed your business, then submit the license fee for the non-vegetarian business in the health unit.") }}</li>
+            <li>{{ _("It is mandatory to inform the Animal Husbandry Officer if the licensee vacates the allotted place within the specified time period for which the license was issued, or if he uses it for any other business.") }}</li>
+            <li>{{ _("The above conditions shall be applicable as per N.N.Pa.Ni., Act/Sections/Sub-sections relating to the sale/purchase/disposal of meat/fish/chicken, etc., and must be strictly adhered to and regularly inspected by the public health and medical/health officer. In case of continuous non-compliance, action will be taken as per rules, and the license may also be canceled even after approval. Such a license will not be considered valid.") }}</li>
+            <li>{{ _("If any encroachment/violation or false information is found regarding the sale or purchase of meat, this license will be canceled, and the entire liability will be on the licensee/operator.") }}</li>
+            <li>{{ _("The business is approved on the basis of a valid certificate. The department will not be responsible for any disputes regarding rent, deposit, and ownership.") }}</li>
+            <li>{{ _("It will be mandatory to submit an application for increasing/decreasing the business.") }}</li>
+            <li>{{ _("It will be mandatory to follow the instructions issued by the government/district administration from time to time regarding the concerned business.") }}</li>
+            <li>{{ _("This license is issued subject to the conditions of compliance with the applicable laws/acts for the said business.") }}</li>
+          </ol>
+        </div>
+ 
+        <div class="footer notes-footer">
+          <div class="qr-code">
+            <img src="{{ template_data.main_data.qr_code }}" alt="qrcode">
+          </div>
+          <div class="footer-text">
+            <div class="sign-box"></div>
+            <p>E-sign</p>
+            <p>{{ _("Licensing Officer") }}</p>
+            <p>{{ _(template_data.main_data.ulb_name) }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

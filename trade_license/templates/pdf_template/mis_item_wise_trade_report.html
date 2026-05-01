@@ -1,0 +1,86 @@
+<html>
+<head>
+    <style>      
+        @media print {
+            body {
+                font-family: Arial, sans-serif;
+                margin: 0;
+                padding: 20px;
+                font-size: 12px;
+            }
+            #header {
+                background: #D8BFD8;
+                padding: 10px;
+                text-align: center;
+                margin-bottom: 20px;
+                font-size: 24px;
+                border-radius: 5px;
+            }
+            .table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 20px;
+            }
+            .table th, .table td {
+                border: 1px solid #000;
+                text-align: center;
+                padding: 8px;
+                font-size: 12px;
+            }
+            .table th {
+                background-color: #f2f2f2;
+                font-weight: bold;
+            }
+        }
+        .highlight {
+            background-color: #FFB400;
+        }
+        .clearfix::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+    </style>
+</head>
+<body>
+    <p id="header">{{ _('Trade Item Wise Report') }}</p>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>{{ _('Registraion No.') }}</th>
+                <th>{{ _('Item Code') }}</th>
+                <th>{{ _('Item Name') }}</th>
+                <th>{{ _('Firm Name') }}</th>
+                <th>{{ _('Trade Type') }}</th>
+                <th>{{ _('Trade Of Firm') }}</th>
+                <th>{{ _('Owner Name') }}</th>
+                <th>{{ _('Ward') }}</th>
+                <th>{{ _('Zone') }}</th>
+                <th>{{ _('Address') }}</th>
+                <th>{{ _('Mobile No.') }}</th>
+                <!-- <th>{{ _('Valid From') }}</th>
+                <th>{{ _('Valid To') }}</th> -->
+            </tr>
+        </thead>
+        <tbody>
+            {% for transaction in transactions %}
+            <tr>
+                <td>{{ transaction.trade_license or '' }}</td>
+                <td>{{ transaction.item_code or '' }}</td>
+                <td>{{ transaction.description or '' }}</td>
+                <td>{{ transaction.firm_name or '' }}</td>
+                <td>{{ transaction.trade_type or '' }}</td>
+                <td>{{ transaction.firm_type or '' }}</td>
+                <td>{{ transaction.owner_name or '' }}</td>
+                <td>{{ transaction.ward or '' }}</td>
+                <td>{{ transaction.zone or '' }}</td>
+                <td>{{ transaction.address or '' }}</td>
+                <td>{{ transaction.mobile or '' }}</td>
+                <!-- <td>{{ transaction.valid_from or '' }}</td>
+                <td>{{ transaction.valid_to or '' }}</td> -->
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>  
+</body>
+</html>

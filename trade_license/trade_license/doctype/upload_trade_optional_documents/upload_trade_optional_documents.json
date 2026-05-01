@@ -1,0 +1,40 @@
+{
+ "actions": [],
+ "creation": "2025-05-16 12:37:32.086517",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "document_name",
+  "attachment"
+ ],
+ "fields": [
+  {
+   "columns": 9,
+   "fieldname": "document_name",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Document Name",
+   "options": "Uploadable Documents"
+  },
+  {
+   "columns": 1,
+   "fieldname": "attachment",
+   "fieldtype": "Attach",
+   "in_list_view": 1,
+   "label": "Attachment"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-05-20 10:52:14.022066",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "Upload Trade Optional Documents",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

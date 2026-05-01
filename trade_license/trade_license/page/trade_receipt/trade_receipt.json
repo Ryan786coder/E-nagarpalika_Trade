@@ -1,0 +1,23 @@
+{
+ "content": null,
+ "creation": "2025-02-18 15:29:58.029828",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 0,
+ "modified": "2025-03-19 11:08:12.846794",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "trade_receipt",
+ "owner": "Administrator",
+ "page_name": "trade_receipt",
+ "roles": [
+  {
+   "role": "Trade HOD"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Trade Receipt"
+}

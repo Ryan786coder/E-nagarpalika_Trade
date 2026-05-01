@@ -1,0 +1,111 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "autoname": "field:ulb",
+ "creation": "2025-04-24 13:00:55.682216",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "trade_ulb_rate_section",
+  "valid_from",
+  "ulb",
+  "max_range",
+  "column_break_mpwa",
+  "valid_to",
+  "ulb_name",
+  "form_fees",
+  "section_break_orqx",
+  "trade_firm_rate"
+ ],
+ "fields": [
+  {
+   "fieldname": "valid_from",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Valid From",
+   "reqd": 1
+  },
+  {
+   "fieldname": "ulb",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "ULB",
+   "options": "ULB",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "column_break_mpwa",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "valid_to",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Valid To",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "ulb.ulb_name",
+   "fieldname": "ulb_name",
+   "fieldtype": "Data",
+   "label": "ULB Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "trade_ulb_rate_section",
+   "fieldtype": "Section Break",
+   "label": "Trade ULB Rate"
+  },
+  {
+   "fieldname": "max_range",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Max Amount",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_orqx",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "trade_firm_rate",
+   "fieldtype": "Table",
+   "label": "Trade Firm Rate ",
+   "options": "Trade Firm Type Rate"
+  },
+  {
+   "fieldname": "form_fees",
+   "fieldtype": "Int",
+   "label": "Form Fees"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-04-28 17:43:54.335786",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "Trade ULB Rate Template",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "Trade Admin",
+   "select": 1,
+   "write": 1
+  }
+ ],
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "ulb"
+}

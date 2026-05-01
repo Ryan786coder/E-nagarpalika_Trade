@@ -1,0 +1,375 @@
+{
+ "actions": [],
+ "autoname": "TMA-.ulb.-.YYYY.-.#######",
+ "creation": "2025-03-21 15:21:47.304628",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "basic_information_details_section",
+  "registration_id",
+  "application_number",
+  "column_break_ypcf",
+  "applicant_name",
+  "column_break_antf",
+  "firm_name",
+  "column_break_eins",
+  "ulb",
+  "uln_name",
+  "select_transection_type_section",
+  "create_credit",
+  "column_break_pgqc",
+  "create_demand",
+  "column_break_uxws",
+  "delete_demand",
+  "column_break_abil",
+  "delete_credit",
+  "section_break_klsw",
+  "create_credit_year",
+  "column_break_yjyz",
+  "credit_receipt_date",
+  "column_break_olew",
+  "create_credit_rec_no",
+  "column_break_opnr",
+  "total_amount",
+  "section_break_lmed",
+  "credit_type",
+  "create_demand_section",
+  "create_demand_year",
+  "column_break_caoe",
+  "column_break_zvrs",
+  "create_demand_amount",
+  "section_break_ndth",
+  "demand_type",
+  "delete_demand_section",
+  "delete_demand_year",
+  "column_break_tlnl",
+  "column_break_zack",
+  "section_break_zoww",
+  "trade_modi_delete_demand",
+  "delete_credit_section",
+  "trade_modi_delete_credit",
+  "section_break_tdjv",
+  "arr_modi_remark",
+  "column_break_jhzu",
+  "column_break_djwa",
+  "section_break_ndev",
+  "column_break_babk",
+  "column_break_kjti",
+  "column_break_rckg",
+  "column_break_tyyb",
+  "column_break_nzxx",
+  "save_btn"
+ ],
+ "fields": [
+  {
+   "fieldname": "basic_information_details_section",
+   "fieldtype": "Section Break",
+   "label": "Basic Information Details"
+  },
+  {
+   "fieldname": "column_break_ypcf",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "applicant_name",
+   "fieldtype": "Data",
+   "label": "Applicant Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_antf",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "firm_name",
+   "fieldtype": "Data",
+   "label": "Firm Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "select_transection_type_section",
+   "fieldtype": "Section Break",
+   "label": "Select Transection Type"
+  },
+  {
+   "default": "1",
+   "fieldname": "create_credit",
+   "fieldtype": "Check",
+   "label": "Create Credit"
+  },
+  {
+   "fieldname": "column_break_pgqc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "create_demand",
+   "fieldtype": "Check",
+   "label": "Create Demand"
+  },
+  {
+   "fieldname": "column_break_uxws",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "delete_demand",
+   "fieldtype": "Check",
+   "label": "Delete Demand"
+  },
+  {
+   "fieldname": "column_break_abil",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "delete_credit",
+   "fieldtype": "Check",
+   "label": "Delete Credit"
+  },
+  {
+   "fieldname": "registration_id",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Registration Number",
+   "options": "Trade License Master",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval: doc.create_credit == 1",
+   "fieldname": "section_break_klsw",
+   "fieldtype": "Section Break",
+   "label": "Create Credit"
+  },
+  {
+   "fieldname": "create_credit_year",
+   "fieldtype": "Link",
+   "label": "Year",
+   "mandatory_depends_on": "eval: doc.create_credit == 1",
+   "options": "Fiscal Year"
+  },
+  {
+   "fieldname": "credit_receipt_date",
+   "fieldtype": "Date",
+   "label": "Credit Receipt Date",
+   "mandatory_depends_on": "eval: doc.create_credit == 1"
+  },
+  {
+   "fieldname": "column_break_yjyz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_olew",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "create_credit_rec_no",
+   "fieldtype": "Data",
+   "label": "Credit Receipt No.",
+   "mandatory_depends_on": "eval: doc.create_credit == 1"
+  },
+  {
+   "fieldname": "section_break_tdjv",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "arr_modi_remark",
+   "fieldtype": "Small Text",
+   "label": "Remark",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_jhzu",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_djwa",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval: doc.create_demand == 1",
+   "fieldname": "create_demand_section",
+   "fieldtype": "Section Break",
+   "label": "Create Demand"
+  },
+  {
+   "fieldname": "create_demand_year",
+   "fieldtype": "Link",
+   "label": "Year",
+   "mandatory_depends_on": "eval: doc.create_demand == 1",
+   "options": "Fiscal Year"
+  },
+  {
+   "fieldname": "column_break_caoe",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "create_demand_amount",
+   "fieldtype": "Currency",
+   "label": "Total Demand Amount",
+   "mandatory_depends_on": "eval: doc.create_demand == 1",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval: doc.delete_demand == 1 || doc.delete_credit == 1",
+   "fieldname": "delete_demand_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "depends_on": "eval: doc.delete_demand == 1 || doc.delete_credit == 1",
+   "fieldname": "delete_demand_year",
+   "fieldtype": "Link",
+   "label": "Year",
+   "mandatory_depends_on": "eval: doc.delete_demand == 1 || doc.delete_credit == 1",
+   "options": "Fiscal Year"
+  },
+  {
+   "fieldname": "column_break_tlnl",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_zack",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_lmed",
+   "fieldtype": "Section Break"
+  },
+  {
+   "depends_on": "eval: doc.create_credit == 1",
+   "fieldname": "credit_type",
+   "fieldtype": "Table",
+   "label": "Credit Type",
+   "options": "Trade Modify Collection"
+  },
+  {
+   "fieldname": "column_break_eins",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ulb",
+   "fieldtype": "Link",
+   "label": "ULB",
+   "options": "ULB",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "ulb.ulb_name",
+   "fieldname": "uln_name",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "ULB Name",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "depends_on": "eval: doc.create_credit == 1",
+   "fieldname": "total_amount",
+   "fieldtype": "Currency",
+   "label": "Total Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_opnr",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "save_btn",
+   "fieldtype": "Button",
+   "label": "Save"
+  },
+  {
+   "fieldname": "section_break_ndev",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_babk",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_kjti",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_rckg",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_tyyb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_nzxx",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval: doc.delete_demand == 1",
+   "fieldname": "section_break_zoww",
+   "fieldtype": "Section Break",
+   "label": "Delete Demand"
+  },
+  {
+   "depends_on": "eval: doc.delete_credit == 1",
+   "fieldname": "delete_credit_section",
+   "fieldtype": "Section Break",
+   "label": "Delete Credit"
+  },
+  {
+   "fieldname": "trade_modi_delete_demand",
+   "fieldtype": "Table",
+   "options": "Trade Modify Delete Demand"
+  },
+  {
+   "depends_on": "eval: doc.delete_credit == 1",
+   "fieldname": "trade_modi_delete_credit",
+   "fieldtype": "Table",
+   "options": "Trade Modify Delete Credit"
+  },
+  {
+   "fieldname": "column_break_zvrs",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_ndth",
+   "fieldtype": "Section Break"
+  },
+  {
+   "depends_on": "eval: doc.create_demand == 1",
+   "fieldname": "demand_type",
+   "fieldtype": "Table",
+   "label": "Demand Type",
+   "options": "Trade Modify Demand"
+  },
+  {
+   "fieldname": "application_number",
+   "fieldtype": "Data",
+   "label": "Application Number"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-02-26 12:50:54.301974",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "Trade Modify Arrear Correction",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade HOD",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

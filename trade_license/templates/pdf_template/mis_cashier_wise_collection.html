@@ -1,0 +1,639 @@
+<html>
+<head>
+    <style>
+        body {
+            font-family: "Noto Sans Devanagari", "Mangal", "Kalimati", "Lohit-Devanagari", Arial, sans-serif;
+        } 
+        @media print {
+            body {
+                font-family: "Noto Sans Devanagari", "Mangal", "Kalimati", "Lohit-Devanagari", Arial, sans-serif;
+                margin: 0;
+                padding: 20px;
+                font-size: 13px; /* Smaller font size for better fit */
+            }
+            #header {
+                background: #D8BFD8;
+                padding: 10px;
+                text-align: center;
+                margin-bottom: 20px;
+                font-size: 20px; /* Adjusted header size */
+                border-radius: 5px;
+            }
+            table.table {
+                width: 100%;
+                table-layout: fixed;
+                border-collapse: collapse;
+                word-wrap: break-word;
+            }
+
+            table.table th, table.table td {
+                padding: 4px;
+                border: 1px solid #000;
+                word-wrap: break-word;
+                font-size: 10px;
+                vertical-align: top;
+            }
+
+            table.table td {
+                max-width: 100px; /* You can adjust per column */
+                overflow-wrap: break-word;
+            }}
+
+            .highlight {
+                background-color: #FFB400;
+            }
+            .clearfix::after {
+                content: "";
+                display: table;
+                clear: both;
+            }.heading {
+            font-weight: bold;
+            margin: 10px 0;
+        }
+  .summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    font-size: 14px;
+    table-layout: auto;
+}
+
+.summary-table th, 
+.summary-table td {
+    border: 1px solid #ccc;
+    padding: 6px 10px;
+    text-align: right;
+    vertical-align: middle;
+}
+
+.summary-table th {
+    background-color: #e8d7f3;
+    text-align: center;
+    font-weight: bold;
+    color: #333;
+}
+
+.summary-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.summary-table td:first-child, 
+.summary-table th:first-child {
+    text-align: left;
+    padding-left: 12px;
+}
+
+.bold {
+    font-weight: bold;
+}
+
+.section-title {
+    font-weight: bold;
+    margin-top: 20px;
+    font-size: 16px;
+    border-bottom: 2px solid #aaa;
+    padding-bottom: 5px;
+}
+
+.total-highlight {
+    background-color: #fca311;
+    font-weight: bold;
+    color: #000;
+    text-align: right;
+}
+
+.ledger-header {
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.logo-cell img {
+    max-width: 60px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+    </style>
+</head>
+<body>
+    <table style="width: 100%;">
+        <tr>
+            <th colspan="2" class="ledger-header">
+                <div class="logo-cell">
+                <img src="{{ logo_url }}" alt="Logo">
+                </div>
+            </th>
+        </tr>
+    
+    </table>
+    <p id="header">{{ type }} {{_('Cashier Wise Collection Report')}}</p>
+    <div class="clearfix" style="margin-bottom:20px;">
+        <div class="highlight" style="display: flex; justify-content: space-between; white-space: nowrap;">
+            <p><b>{{ _('Collection Date') }}: {{ from_date }} {{ _('to') }} {{ to_date }}</b></p>
+            <p><b>{{ _('ULB') }}: {{ ulb }}</b></p>
+            {% if user_id != "None"%}
+                <p><b>{{ _('Cashier ID') }}: {{ user_id }}</b></p>
+                <p><b>{{ _('Cashier Name') }}: {{ user_name }}</b></p>
+            {% endif %}
+            <p><b>{{ _('Report Date') }}: {{ Current_time }}</b></p>
+        </div>  
+    </div>
+    
+    {% if type == "Cash"%}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>{{_('S.No')}}</th>
+                <th>{{_('Receipt ID')}}</th>
+                <th>{{_('Registration No')}}</th>
+                <th>{{_('Name')}}</th>
+                <th>{{_('Firm name')}}</th>
+                <th>{{_('Description')}}</th>
+                <th>{{_('Ward')}}</th>
+                <th>{{_('Zone')}}</th>
+                <th>{{_('Address')}}</th>
+                <th>{{_('Mobile')}}</th>
+                <th>{{_('Amount')}}</th>
+                <th>{{_('Trade Type')}}</th>
+                <th>{{_('Cashier ID')}}</th>
+                <th>{{_('Cashier Full Name')}}</th>
+                <th>{{_('Cashier Email')}}</th>
+                <th>{{_('Remark')}}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for transaction in transactions %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ (transaction.name) or '' }}</td>
+                <td>{{ (transaction.registration_no) or '' }}</td>
+                <td>{{ (transaction.firm_owner) or '' }}</td>
+                <td>{{ (transaction.firm_name) or '' }}</td>
+                <td>{{ (transaction.description) or '' }}</td>
+                <td>{{ (transaction.ward) or '' }}</td>
+                <td>{{ (transaction.zone) or '' }}</td>
+                <td>{{ (transaction.consumer_address) or '' }}</td>
+                <td>{{ (transaction.mobile) or '' }}</td>
+                <td>{{ (transaction.total_paid) or '' }}</td>
+                <td>{{ (transaction.trade_type) or '' }}</td>
+                <td>{{ (transaction.owner) or '' }}</td>
+                <td>{{ (transaction.owner_full_name) or '' }}</td>
+                <td>{{ (transaction.owner_email) or '' }}</td>
+                <td>{{ (transaction.remark) or '' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        
+    </table>
+    {% endif %}
+    {% if type == "Cheque"%}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>{{_('S.No')}}</th>
+                <th>{{_('Receipt ID')}}</th>
+                <th>{{_('Registration No')}}</th>
+                <th>{{_('Name')}}</th>
+                <th>{{_('Firm name')}}</th>
+                <th>{{_('Description')}}</th>
+                <th>{{_('Address')}}</th>
+                <th>{{_('Mobile')}}</th>
+                <th>{{_('Amount')}}</th>
+                <th>{{_('Cheque Date')}}</th>
+                <th>{{_('Bank name')}}</th>
+                <th>{{_('Cheque No')}}</th>
+                <th>{{_('Trade Type')}}</th>
+                <th>{{_('Cashier ID')}}</th>
+                <th>{{_('Cashier Full Name')}}</th>
+                <th>{{_('Cashier Email')}}</th>
+                <th>{{_('Remark')}}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for transaction in transactions %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ (transaction.name) or '' }}</td>
+                <td>{{ (transaction.registration_no) or '' }}</td>
+                <td>{{ (transaction.firm_owner) or '' }}</td>
+                <td>{{ (transaction.firm_name) or '' }}</td>
+                <td>{{ (transaction.description) or '' }}</td>
+                <td>{{ (transaction.consumer_address) or '' }}</td>
+                <td>{{ (transaction.mobile) or '' }}</td>
+                <td>{{ (transaction.total_paid) or '' }}</td>
+                <td>{{ (transaction.cheque_date) or '' }}</td>
+                <td>{{ (transaction.cheque_issued_bank) or '' }}</td>
+                <td>{{ (transaction.cheque_no) or '' }}</td>
+                <td>{{ (transaction.trade_type) or '' }}</td>
+                <td>{{ (transaction.owner) or '' }}</td>
+                <td>{{ (transaction.owner_full_name) or '' }}</td>
+                <td>{{ (transaction.owner_email) or '' }}</td>
+                <td>{{ (transaction.remark) or '' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        
+    </table>
+    {% endif%}
+    {% if type == "POS"%}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>{{_('S.No')}}</th>
+                <th>{{_('Receipt ID')}}</th>
+                <th>{{_('Registration No')}}</th>
+                <th>{{_('Name')}}</th>
+                <th>{{_('Firm name')}}</th>
+                <th>{{_('Description')}}</th>
+                <th>{{_('Address')}}</th>
+                <th>{{_('Mobile')}}</th>
+                <th>{{_('Amount')}}</th>
+                <th>{{_('POS Bank Name')}}</th>
+                <th>{{_('POS Ref No')}}</th>
+                <th>{{_('Card Last 4 Digit No')}}</th>
+                <th>{{_('Trade Type')}}</th>
+                <th>{{_('Cashier ID')}}</th>
+                <th>{{_('Cashier Full Name')}}</th>
+                <th>{{_('Cashier Email')}}</th>
+                <th>{{_('Remark')}}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for transaction in transactions %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ (transaction.name) or '' }}</td>
+                <td>{{ (transaction.registration_no) or '' }}</td>
+                <td>{{ (transaction.firm_owner) or '' }}</td>
+                <td>{{ (transaction.firm_name) or '' }}</td>
+                <td>{{ (transaction.description) or '' }}</td>
+                <td>{{ (transaction.consumer_address) or '' }}</td>
+                <td>{{ (transaction.mobile) or '' }}</td>
+                <td>{{ (transaction.total_paid) or '' }}</td>
+                <td>{{ (transaction.pos_bank_name) or '' }}</td>
+                <td>{{ (transaction.pos_reference_no) or '' }}</td>
+                <td>{{ (transaction.ast_4_digits_of_card) or '' }}</td>
+                <td>{{ (transaction.trade_type) or '' }}</td>
+                <td>{{ (transaction.owner) or '' }}</td>
+                <td>{{ (transaction.owner_full_name) or '' }}</td>
+                <td>{{ (transaction.owner_email) or '' }}</td>
+                <td>{{ (transaction.remark) or '' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        
+    </table>
+    {% endif%}
+    {% if type == "NetBanking"%}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>{{_('S.No')}}</th>
+                <th>{{_('Receipt ID')}}</th>
+                <th>{{_('Registration No')}}</th>
+                <th>{{_('Name')}}</th>
+                <th>{{_('Firm name')}}</th>
+                <th>{{_('Description')}}</th>
+                <th>{{_('Address')}}</th>
+                <th>{{_('Mobile')}}</th>
+                <th>{{_('Amount')}}</th>
+                <th>{{_('UPI Date')}}</th>
+                <th>{{_('Bank name')}}</th>
+                <th>{{_('UPI No')}}</th>
+                <th>{{_('Trade Type')}}</th>
+                <th>{{_('Cashier ID')}}</th>
+                <th>{{_('Cashier Full Name')}}</th>
+                <th>{{_('Cashier Email')}}</th>
+                <th>{{_('Remark')}}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for transaction in transactions %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ (transaction.name) or '' }}</td>
+                <td>{{ (transaction.registration_no) or '' }}</td>
+                <td>{{ (transaction.firm_owner) or '' }}</td>
+                <td>{{ (transaction.firm_name) or '' }}</td>
+                <td>{{ (transaction.description) or '' }}</td>
+                <td>{{ (transaction.consumer_address) or '' }}</td>
+                <td>{{ (transaction.mobile) or '' }}</td>
+                <td>{{ (transaction.total_paid) or '' }}</td>
+                <td>{{ (transaction.transaction_date) or '' }}</td>
+                <td>{{ (transaction.upi_bank) or '' }}</td>
+                <td>{{ (transaction.upi_transaction_no) or '' }}</td>
+                <td>{{ (transaction.trade_type) or '' }}</td>
+                <td>{{ (transaction.owner) or '' }}</td>
+                <td>{{ (transaction.owner_full_name) or '' }}</td>
+                <td>{{ (transaction.owner_email) or '' }}</td>
+                <td>{{ (transaction.remark) or '' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        
+    </table>
+    {% endif%}
+
+    {% if type == "NEFT"%}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>{{_('S.No')}}</th>
+                <th>{{_('Receipt ID')}}</th>
+                <th>{{_('Registration No')}}</th>
+                <th>{{_('Name')}}</th>
+                <th>{{_('Firm name')}}</th>
+                <th>{{_('Description')}}</th>
+                <th>{{_('Ward')}}</th>
+                <th>{{_('Zone')}}</th>
+                <th>{{_('Address')}}</th>
+                <th>{{_('Mobile')}}</th>
+                <th>{{_('Amount')}}</th>
+                <th>{{_('Payment Date')}}</th>
+                <th>{{_('Reference Number')}}</th>
+                <th>{{_('Account Holder Name')}}</th>
+                <th>{{_('Bank Name')}}</th>
+                <th>{{_('Trade Type')}}</th>
+                <th>{{_('Cashier ID')}}</th>
+                <th>{{_('Cashier Full Name')}}</th>
+                <th>{{_('Cashier Email')}}</th>
+                <th>{{_('Remark')}}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for transaction in transactions %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ (transaction.name) or '' }}</td>
+                <td>{{ (transaction.registration_no) or '' }}</td>
+                <td>{{ (transaction.firm_owner) or '' }}</td>
+                <td>{{ (transaction.firm_name) or '' }}</td>
+                <td>{{ (transaction.description) or '' }}</td>
+                <td>{{ (transaction.ward) or '' }}</td>
+                <td>{{ (transaction.zone) or '' }}</td>
+                <td>{{ (transaction.consumer_address) or '' }}</td>
+                <td>{{ (transaction.mobile) or '' }}</td>
+                <td>{{ (transaction.total_paid) or '' }}</td>
+                <td>{{ (transaction.neft_payment_details) or '' }}</td>
+                <td>{{ (transaction.neft_ref_number) or '' }}</td>
+                <td>{{ (transaction.neft_account_holder_name) or '' }}</td>
+                <td>{{ (transaction.neft_bank_name) or '' }}</td>
+                <td>{{ (transaction.trade_type) or '' }}</td>
+                <td>{{ (transaction.owner) or '' }}</td>
+                <td>{{ (transaction.owner_full_name) or '' }}</td>
+                <td>{{ (transaction.owner_email) or '' }}</td>
+                <td>{{ (transaction.remark) or '' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        
+    </table>
+    {% endif %}
+
+     {% if type == "RTGS"%}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>{{_('S.No')}}</th>
+                <th>{{_('Receipt ID')}}</th>
+                <th>{{_('Registration No')}}</th>
+                <th>{{_('Name')}}</th>
+                <th>{{_('Firm name')}}</th>
+                <th>{{_('Description')}}</th>
+                <th>{{_('Ward')}}</th>
+                <th>{{_('Zone')}}</th>
+                <th>{{_('Address')}}</th>
+                <th>{{_('Mobile')}}</th>
+                <th>{{_('Amount')}}</th>
+                <th>{{_('Payment Date')}}</th>
+                <th>{{_('Reference Number')}}</th>
+                <th>{{_('Account Holder Name')}}</th>
+                <th>{{_('Bank Name')}}</th>
+                <th>{{_('Trade Type')}}</th>
+                <th>{{_('Cashier ID')}}</th>
+                <th>{{_('Cashier Full Name')}}</th>
+                <th>{{_('Cashier Email')}}</th>
+                <th>{{_('Remark')}}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for transaction in transactions %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ (transaction.name) or '' }}</td>
+                <td>{{ (transaction.registration_no) or '' }}</td>
+                <td>{{ (transaction.firm_owner) or '' }}</td>
+                <td>{{ (transaction.firm_name) or '' }}</td>
+                <td>{{ (transaction.description) or '' }}</td>
+                <td>{{ (transaction.ward) or '' }}</td>
+                <td>{{ (transaction.zone) or '' }}</td>
+                <td>{{ (transaction.consumer_address) or '' }}</td>
+                <td>{{ (transaction.mobile) or '' }}</td>
+                <td>{{ (transaction.total_paid) or '' }}</td>
+                <td>{{ (transaction.rtgs_payment_details) or '' }}</td>
+                <td>{{ (transaction.rtgs_ref_number) or '' }}</td>
+                <td>{{ (transaction.rtgs_account_holder_name) or '' }}</td>
+                <td>{{ (transaction.rtgs_bank_name) or '' }}</td>
+                <td>{{ (transaction.trade_type) or '' }}</td>
+                <td>{{ (transaction.owner) or '' }}</td>
+                <td>{{ (transaction.owner_full_name) or '' }}</td>
+                <td>{{ (transaction.owner_email) or '' }}</td>
+                <td>{{ (transaction.remark) or '' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        
+    </table>
+    {% endif %}
+
+    {% if type == "DD"%}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>{{_('S.No')}}</th>
+                <th>{{_('Receipt ID')}}</th>
+                <th>{{_('Registration No')}}</th>
+                <th>{{_('Name')}}</th>
+                <th>{{_('Firm name')}}</th>
+                <th>{{_('Description')}}</th>
+                <th>{{_('Ward')}}</th>
+                <th>{{_('Zone')}}</th>
+                <th>{{_('Address')}}</th>
+                <th>{{_('Mobile')}}</th>
+                <th>{{_('Amount')}}</th>
+                <th>{{_('DD Number')}}</th>
+                <th>{{_('DD Date')}}</th>
+                <th>{{_('Issuing Bank Name')}}</th>
+                <th>{{_('Issuing Branch Name')}}</th>
+                <th>{{_('Drawer/Applicant Name')}}</th>
+                <th>{{_('Payee Name')}}</th>
+                <th>{{_('Trade Type')}}</th>
+                <th>{{_('Cashier ID')}}</th>
+                <th>{{_('Cashier Full Name')}}</th>
+                <th>{{_('Cashier Email')}}</th>
+                <th>{{_('Remark')}}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for transaction in transactions %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ (transaction.name) or '' }}</td>
+                <td>{{ (transaction.registration_no) or '' }}</td>
+                <td>{{ (transaction.firm_owner) or '' }}</td>
+                <td>{{ (transaction.firm_name) or '' }}</td>
+                <td>{{ (transaction.description) or '' }}</td>
+                <td>{{ (transaction.ward) or '' }}</td>
+                <td>{{ (transaction.zone) or '' }}</td>
+                <td>{{ (transaction.consumer_address) or '' }}</td>
+                <td>{{ (transaction.mobile) or '' }}</td>
+                <td>{{ (transaction.total_paid) or '' }}</td>
+                <td>{{ (transaction.dd_number) or '' }}</td>
+                <td>{{ (transaction.dd_date) or '' }}</td>
+                <td>{{ (transaction.dd_bank) or '' }}</td>
+                <td>{{ (transaction.dd_branch) or '' }}</td>
+                <td>{{ (transaction.dd_applicant_name) or '' }}</td>
+                <td>{{ (transaction.dd_payee_name) or '' }}</td>
+                <td>{{ (transaction.trade_type) or '' }}</td>
+                <td>{{ (transaction.owner) or '' }}</td>
+                <td>{{ (transaction.owner_full_name) or '' }}</td>
+                <td>{{ (transaction.owner_email) or '' }}</td>
+                <td>{{ (transaction.remark) or '' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        
+    </table>
+    {% endif %}
+
+    {% if type == "Katta"%}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>{{_('S.No')}}</th>
+                <th>{{_('Receipt ID')}}</th>
+                <th>{{_('Registration No')}}</th>
+                <th>{{_('Name')}}</th>
+                <th>{{_('Firm name')}}</th>
+                <th>{{_('Description')}}</th>
+                <th>{{_('Ward')}}</th>
+                <th>{{_('Zone')}}</th>
+                <th>{{_('Address')}}</th>
+                <th>{{_('Mobile')}}</th>
+                <th>{{_('Amount')}}</th>
+                <th>{{_('Payment Mode')}}</th>
+                <th>{{_('Katta Receipt Date')}}</th>
+                <th>{{_('Katta Receipt No')}}</th>
+                <th>{{_('Katta Book No')}}</th>
+                <th>{{_('Trade Type')}}</th>
+                <th>{{_('Cashier ID')}}</th>
+                <th>{{_('Cashier Full Name')}}</th>
+                <th>{{_('Cashier Email')}}</th>
+                <th>{{_('Remark')}}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for transaction in transactions %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ (transaction.name) or '' }}</td>
+                <td>{{ (transaction.registration_no) or '' }}</td>
+                <td>{{ (transaction.firm_owner) or '' }}</td>
+                <td>{{ (transaction.firm_name) or '' }}</td>
+                <td>{{ (transaction.description) or '' }}</td>
+                <td>{{ (transaction.ward) or '' }}</td>
+                <td>{{ (transaction.zone) or '' }}</td>
+                <td>{{ (transaction.consumer_address) or '' }}</td>
+                <td>{{ (transaction.mobile) or '' }}</td>
+                <td>{{ (transaction.total_paid) or '' }}</td>
+                <td>{{ (transaction.payment_mode) or '' }}</td>
+                <td>{{ (transaction.katta_receipt_date) or '' }}</td>
+                <td>{{ (transaction.katta_receipt_no) or '' }}</td>
+                <td>{{ (transaction.katta_book_no) or '' }}</td>
+                <td>{{ (transaction.trade_type) or '' }}</td>
+                <td>{{ (transaction.owner) or '' }}</td>
+                <td>{{ (transaction.owner_full_name) or '' }}</td>
+                <td>{{ (transaction.owner_email) or '' }}</td>
+                <td>{{ (transaction.remark) or '' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+
+    {% if type != "Katta" %}
+    <table class="summary-table">
+        <thead>
+            <tr>
+                <th colspan="2">{{ _('Current Summary') }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{ _('Fees') }}</td>
+                <td>{{ amount_total_by_mode.item_fees or '0' }}</td>
+            </tr>
+            <tr>
+                <td>{{ _('Form Fees') }}</td>
+                <td>{{ amount_total_by_mode.form_fees or '0' }}</td>
+            </tr>
+            <tr>
+                <td>{{ _('Service Charge') }}</td>
+                <td>{{ amount_total_by_mode.service_charge or '0' }}</td>
+            </tr>
+            <tr>
+                <td>{{ _('Penalty') }}</td>
+                <td>{{ amount_total_by_mode.penalty or '0' }}</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <table class="summary-table">
+        <thead>
+            <tr>
+                <th colspan="2">{{ _('Arrears Summary') }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{ _('Fees') }}</td>
+                <td>{{ arrear_total_by_mode.item_fees or '0' }}</td>
+            </tr>
+            <tr>
+                <td>{{ _('Form Fees') }}</td>
+                <td>{{ arrear_total_by_mode.form_fees or '0' }}</td>
+            </tr>
+            <tr>
+                <td>{{ _('Service Charge') }}</td>
+                <td>{{ arrear_total_by_mode.service_charge or '0' }}</td>
+            </tr>
+            <tr>
+                <td>{{ _('Penalty') }}</td>
+                <td>{{ arrear_total_by_mode.penalty or '0' }}</td>
+            </tr>
+            <tr class="total-highlight">
+                <td>{{ _('Total') }}</td>
+                <td>{{ amount_total_by_mode.total_paid or '0' }}</td>
+            </tr>
+        </tbody>
+    </table>
+    {% else %}
+    <table class="summary-table">
+        <thead>
+            <tr>
+                <th colspan="2">{{ _('Katta Collection Summary') }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="total-highlight">
+                <td>{{ _('Total Katta Collection') }}</td>
+                <td>{{ amount_total_by_mode.total_paid or '0' }}</td>
+            </tr>
+        </tbody>
+    </table>
+    {% endif %}
+
+</body>
+</html>

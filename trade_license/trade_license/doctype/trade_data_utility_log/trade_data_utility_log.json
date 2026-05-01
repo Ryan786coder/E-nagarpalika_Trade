@@ -1,0 +1,92 @@
+{
+ "actions": [],
+ "creation": "2025-05-23 14:44:41.578755",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "reference_doctype",
+  "user",
+  "column_break_btsl",
+  "reference_name",
+  "section_break_mlxs",
+  "old_object",
+  "column_break_tnnq",
+  "new_object",
+  "section_break_ozkq",
+  "data_changes"
+ ],
+ "fields": [
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Link",
+   "label": "Reference Doctype",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "User",
+   "options": "User"
+  },
+  {
+   "fieldname": "column_break_btsl",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reference_name",
+   "fieldtype": "Data",
+   "label": "Reference Name"
+  },
+  {
+   "fieldname": "section_break_mlxs",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "old_object",
+   "fieldtype": "JSON",
+   "label": "Old Object"
+  },
+  {
+   "fieldname": "column_break_tnnq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "new_object",
+   "fieldtype": "JSON",
+   "label": "New Object"
+  },
+  {
+   "fieldname": "section_break_ozkq",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "data_changes",
+   "fieldtype": "Long Text",
+   "label": "Data Changes"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-05-23 14:44:41.578755",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "Trade Data Utility Log",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade Admin",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

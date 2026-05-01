@@ -1,0 +1,32 @@
+{
+ "content": null,
+ "creation": "2025-02-10 13:10:20.495619",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 25,
+ "modified": "2025-09-25 17:35:10.867527",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "trade_duplicate_receipt",
+ "owner": "Administrator",
+ "page_name": "trade_duplicate_receipt",
+ "roles": [
+  {
+   "role": "Administrator"
+  },
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Trade Clerk"
+  },
+  {
+   "role": "Bill Collector - Indore"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Download Duplicate Receipt for the trade module"
+}

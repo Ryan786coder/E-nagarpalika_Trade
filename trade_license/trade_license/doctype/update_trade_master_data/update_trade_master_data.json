@@ -1,0 +1,548 @@
+{
+ "actions": [],
+ "autoname": "UA-TLA-.YYYY.-.######",
+ "creation": "2025-02-28 12:22:29.049742",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "general_details_tab",
+  "ulb",
+  "column_break_wtrz",
+  "ulb_name",
+  "column_break_rnqx",
+  "registration_id",
+  "firm_details_section",
+  "merresfirm_name",
+  "firm_type",
+  "column_break_zxno",
+  "trade_type",
+  "other_firm_type",
+  "column_break_yiet",
+  "joint_partner_name_if_any",
+  "section_break_quyv",
+  "column_break_nkvz",
+  "firm_houseplotbuilding_no",
+  "firm_colony",
+  "column_break_qlpc",
+  "firm_ward",
+  "firm_street",
+  "longitude",
+  "column_break_qgrz",
+  "firm_zone",
+  "firm_pin_code",
+  "latitude",
+  "applicant_information_section",
+  "applicant_ulb",
+  "applicant_name",
+  "applicant_relationship",
+  "father_name",
+  "column_break_dlbj",
+  "date_of_application",
+  "email",
+  "mobile",
+  "section_break_lxch",
+  "houseplotbuilding_no",
+  "street",
+  "samagra_id",
+  "column_break_mbya",
+  "ward",
+  "city",
+  "aadhar_id",
+  "column_break_kbhq",
+  "zone",
+  "pin_code",
+  "property_id",
+  "column_break_snvm",
+  "colony",
+  "old_license_number",
+  "ghumasta_id",
+  "upload_documents_tab",
+  "section_break_xylm",
+  "up_upload_documents",
+  "owner_photograph",
+  "section_break_mjct",
+  "column_break_tjsl",
+  "add_additional_documents",
+  "column_break_wsaf",
+  "delete_additional_documents",
+  "column_break_wmqd",
+  "column_break_zfcs",
+  "joint_partner_details_section",
+  "partner_details",
+  "firm_details_tab",
+  "section_break_oknk",
+  "trade_items",
+  "section_break_mozb",
+  "remarks",
+  "attachment",
+  "column_break_pknu",
+  "section_break_nrbz",
+  "column_break_sszd",
+  "column_break_tsrd",
+  "column_break_xjjj",
+  "column_break_yunr",
+  "column_break_jvaa",
+  "update_btn"
+ ],
+ "fields": [
+  {
+   "fieldname": "general_details_tab",
+   "fieldtype": "Tab Break",
+   "label": "General Details"
+  },
+  {
+   "fieldname": "ulb",
+   "fieldtype": "Link",
+   "label": "ULB",
+   "options": "ULB",
+   "reqd": 1
+  },
+  {
+   "fieldname": "trade_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Trade Type ",
+   "options": "Trade Type",
+   "reqd": 1
+  },
+  {
+   "fieldname": "applicant_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Applicant Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "applicant_relationship",
+   "fieldtype": "Link",
+   "label": "Applicant Relationship",
+   "options": "Relation"
+  },
+  {
+   "fieldname": "father_name",
+   "fieldtype": "Data",
+   "label": "Father/Husband Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "ward",
+   "fieldtype": "Link",
+   "label": "Ward ",
+   "options": "Ward",
+   "reqd": 1
+  },
+  {
+   "fieldname": "zone",
+   "fieldtype": "Link",
+   "label": "Zone ",
+   "options": "Zone"
+  },
+  {
+   "default": "Today",
+   "fieldname": "date_of_application",
+   "fieldtype": "Date",
+   "label": "Date of Application",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "mobile",
+   "fieldtype": "Data",
+   "label": "Mobile",
+   "options": "Phone",
+   "reqd": 1
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email"
+  },
+  {
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "label": "City",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_lxch",
+   "fieldtype": "Section Break",
+   "label": "Applicant Details"
+  },
+  {
+   "fieldname": "samagra_id",
+   "fieldtype": "Data",
+   "label": "Samagra ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_mbya",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "aadhar_id",
+   "fieldtype": "Data",
+   "label": "Aadhar ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_kbhq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ghumasta_id",
+   "fieldtype": "Data",
+   "label": "Ghumasta ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_snvm",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "property_id",
+   "fieldtype": "Data",
+   "label": "Property ID ",
+   "read_only": 1
+  },
+  {
+   "fieldname": "firm_details_tab",
+   "fieldtype": "Tab Break",
+   "label": "Item Details"
+  },
+  {
+   "fieldname": "column_break_nkvz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "merresfirm_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Firm name ",
+   "reqd": 1
+  },
+  {
+   "fieldname": "houseplotbuilding_no",
+   "fieldtype": "Data",
+   "label": "House/Plot/Building No.",
+   "reqd": 1
+  },
+  {
+   "fieldname": "pin_code",
+   "fieldtype": "Data",
+   "label": "Pin code",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_qgrz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "firm_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Firm type",
+   "options": "Type of firms",
+   "reqd": 1
+  },
+  {
+   "fieldname": "street",
+   "fieldtype": "Data",
+   "label": "Street"
+  },
+  {
+   "fieldname": "section_break_oknk",
+   "fieldtype": "Section Break",
+   "label": "Item Details"
+  },
+  {
+   "fieldname": "trade_items",
+   "fieldtype": "Table",
+   "label": "License Item Details",
+   "options": "Trade Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "upload_documents_tab",
+   "fieldtype": "Tab Break",
+   "label": "Upload Documents"
+  },
+  {
+   "description": "<div style=\"color: red; font-weight: bold;\">Supported Formats: .jpg, .png, .svg, .pdf | Max File Size: 10MB</div>",
+   "fieldname": "section_break_xylm",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_wtrz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "ulb.ulb_name",
+   "fieldname": "ulb_name",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "ULB Name"
+  },
+  {
+   "fieldname": "old_license_number",
+   "fieldtype": "Data",
+   "label": "Old License Number"
+  },
+  {
+   "fieldname": "column_break_qlpc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "registration_id",
+   "fieldtype": "Link",
+   "label": "Registration ID",
+   "options": "Trade License Master",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_rnqx",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_mjct",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "update_btn",
+   "fieldtype": "Button",
+   "label": "Update"
+  },
+  {
+   "fieldname": "column_break_tjsl",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_wsaf",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_wmqd",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_zfcs",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "N/A",
+   "fieldname": "joint_partner_name_if_any",
+   "fieldtype": "Select",
+   "label": "Joint Partner (if any)",
+   "options": "N/A\n1\n2\n3\n4"
+  },
+  {
+   "fieldname": "joint_partner_details_section",
+   "fieldtype": "Section Break",
+   "label": "Joint Partner Details"
+  },
+  {
+   "depends_on": "eval:doc.joint_partner_name_if_any != 'N/A'",
+   "fieldname": "partner_details",
+   "fieldtype": "Table",
+   "label": "Partner Details",
+   "options": "Trade Joint Partner Details"
+  },
+  {
+   "fieldname": "colony",
+   "fieldtype": "Link",
+   "label": "Colony",
+   "options": "Colony"
+  },
+  {
+   "fieldname": "firm_pin_code",
+   "fieldtype": "Data",
+   "label": "Pin code",
+   "reqd": 1
+  },
+  {
+   "fieldname": "firm_houseplotbuilding_no",
+   "fieldtype": "Data",
+   "label": "House/Plot/Building No.",
+   "reqd": 1
+  },
+  {
+   "fieldname": "firm_street",
+   "fieldtype": "Data",
+   "label": "Street"
+  },
+  {
+   "fieldname": "firm_details_section",
+   "fieldtype": "Section Break",
+   "label": "Firm Details"
+  },
+  {
+   "depends_on": "eval:doc.firm_type == \"Others\"",
+   "fieldname": "other_firm_type",
+   "fieldtype": "Data",
+   "label": "Other Firm type"
+  },
+  {
+   "fieldname": "column_break_zxno",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_yiet",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_quyv",
+   "fieldtype": "Section Break",
+   "label": "Firm Address"
+  },
+  {
+   "fieldname": "firm_colony",
+   "fieldtype": "Link",
+   "label": "Colony",
+   "options": "Colony"
+  },
+  {
+   "fieldname": "firm_ward",
+   "fieldtype": "Link",
+   "label": "Ward ",
+   "options": "Ward",
+   "reqd": 1
+  },
+  {
+   "fieldname": "longitude",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Longitude"
+  },
+  {
+   "fieldname": "firm_zone",
+   "fieldtype": "Link",
+   "label": "Zone",
+   "options": "Zone",
+   "reqd": 1
+  },
+  {
+   "fieldname": "latitude",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Latitude"
+  },
+  {
+   "fieldname": "add_additional_documents",
+   "fieldtype": "Button",
+   "label": "Add Additional Documents"
+  },
+  {
+   "fieldname": "delete_additional_documents",
+   "fieldtype": "Button",
+   "label": "Delete Additional Documents"
+  },
+  {
+   "fieldname": "section_break_nrbz",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_tsrd",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_xjjj",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_yunr",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_sszd",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_jvaa",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "applicant_information_section",
+   "fieldtype": "Section Break",
+   "label": "Applicant Information"
+  },
+  {
+   "fieldname": "applicant_ulb",
+   "fieldtype": "Link",
+   "label": "Applicant ULB",
+   "options": "ULB"
+  },
+  {
+   "fieldname": "column_break_dlbj",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "up_upload_documents",
+   "fieldtype": "Table",
+   "label": "Upload Documents",
+   "options": "Upload Trade Docs in Update"
+  },
+  {
+   "fieldname": "owner_photograph",
+   "fieldtype": "Attach Image",
+   "label": "Owner Photograph"
+  },
+  {
+   "fieldname": "section_break_mozb",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks",
+   "reqd": 1
+  },
+  {
+   "description": "Supported Formats: .jpg, .png, .svg, .pdf | Max File Size: 10MB",
+   "fieldname": "attachment",
+   "fieldtype": "Attach",
+   "label": "Attachment (Supported Formats: .jpg, .png, .svg, .pdf | Max File Size: 10MB)"
+  },
+  {
+   "fieldname": "column_break_pknu",
+   "fieldtype": "Column Break"
+  }
+ ],
+ "hide_toolbar": 1,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-02-26 13:10:26.127322",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "Update Trade Master Data",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade Update Master",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade Admin",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "translated_doctype": 1
+}

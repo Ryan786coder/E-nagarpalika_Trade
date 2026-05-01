@@ -1,0 +1,705 @@
+{
+ "actions": [],
+ "autoname": "TLC.ulb.-.YY.-.#######",
+ "creation": "2025-02-11 10:56:18.945990",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_itut",
+  "ulb",
+  "ulb_name",
+  "ward",
+  "ward_name",
+  "trade_type",
+  "firm_owner",
+  "column_break_cyle",
+  "assessment_year",
+  "mobile_number",
+  "zone",
+  "zone_name",
+  "consumer_address",
+  "section_break_dsbw",
+  "registration_no",
+  "firm_name",
+  "posting_date",
+  "column_break_atsx",
+  "cashdesk_id",
+  "old_receipt_no",
+  "reference_number",
+  "collection_details_section",
+  "collection_type",
+  "collection_amount",
+  "credit_or_collection_record",
+  "column_break_aijh",
+  "is_system_generated",
+  "transaction_date",
+  "is_first_collection",
+  "section_break_iecm",
+  "item_fees",
+  "infrastructure_fees",
+  "column_break_mrwm",
+  "service_charge",
+  "form_fees",
+  "column_break_tfbu",
+  "penalty",
+  "grand_total",
+  "section_break_suni",
+  "arrear_details",
+  "section_break_ihsb",
+  "arrear_amount",
+  "column_break_ikcu",
+  "advance_amount",
+  "column_break_mwdo",
+  "total_paid",
+  "section_break_neuw",
+  "payment_mode",
+  "cheque_details_section",
+  "cheque_no",
+  "cheque_clearance_date",
+  "column_break_euse",
+  "cheque_date",
+  "cheque_clearance_by",
+  "column_break_ccyc",
+  "cheque_issued_bank",
+  "column_break_xord",
+  "account_holder_name",
+  "katta_posting_section",
+  "katta_collection_user",
+  "katta_receipt_date",
+  "column_break_ihjc",
+  "katta_book_no",
+  "is_katta_payment",
+  "column_break_uacb",
+  "katta_receipt_no",
+  "pos_transaction_details_section",
+  "pos_bank_name",
+  "column_break_wara",
+  "pos_reference_no",
+  "column_break_mrtq",
+  "last_4_digits_of_card",
+  "upi_transaction_details_section",
+  "column_break_szth",
+  "upi_bank",
+  "column_break_bumr",
+  "organization_name",
+  "column_break_ksbx",
+  "upi_transaction_no",
+  "section_break_dxms",
+  "remark",
+  "column_break_rzao",
+  "collection_status",
+  "mode_of_collection",
+  "cashier_id",
+  "delete_section_section",
+  "deleted",
+  "deletion_date",
+  "delete_reason",
+  "collection_modified"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_itut",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "ulb",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "ULB",
+   "options": "ULB",
+   "read_only": 1,
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fetch_from": "ulb.ulb_name",
+   "fieldname": "ulb_name",
+   "fieldtype": "Data",
+   "label": "ULB Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_dsbw",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "registration_no",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Registration Number",
+   "options": "Trade License Master",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "firm_name",
+   "fieldtype": "Data",
+   "label": "Firm Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_atsx",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cashdesk_id",
+   "fieldtype": "Data",
+   "label": "CashDesk ID",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "collection_details_section",
+   "fieldtype": "Section Break",
+   "label": "Collection Details"
+  },
+  {
+   "fieldname": "section_break_ihsb",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "arrear_amount",
+   "fieldtype": "Currency",
+   "label": "Arrear Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_ikcu",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "advance_amount",
+   "fieldtype": "Currency",
+   "label": "Advance Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_mwdo",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "total_paid",
+   "fieldtype": "Currency",
+   "label": "Total Paid",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "section_break_neuw",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "payment_mode",
+   "fieldtype": "Select",
+   "label": "Payment Mode",
+   "options": "\nCash\nCheque\nPOS\nNetBanking\nNEFT\nRTGS\nDD",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.payment_mode == 'Cheque'",
+   "fieldname": "cheque_details_section",
+   "fieldtype": "Section Break",
+   "label": "Cheque Details"
+  },
+  {
+   "fieldname": "cheque_no",
+   "fieldtype": "Data",
+   "label": "Cheque No",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_euse",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cheque_date",
+   "fieldtype": "Date",
+   "label": "Cheque Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_ccyc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cheque_issued_bank",
+   "fieldtype": "Data",
+   "label": "Cheque Issued Bank",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_xord",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "account_holder_name",
+   "fieldtype": "Data",
+   "label": "Account Holder Name",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.payment_mode == 'POS'",
+   "fieldname": "pos_transaction_details_section",
+   "fieldtype": "Section Break",
+   "label": "POS Transaction Details"
+  },
+  {
+   "fieldname": "pos_bank_name",
+   "fieldtype": "Data",
+   "label": "POS Bank Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_wara",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pos_reference_no",
+   "fieldtype": "Data",
+   "label": "POS Reference No",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_mrtq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.payment_mode == 'NetBanking'",
+   "fieldname": "upi_transaction_details_section",
+   "fieldtype": "Section Break",
+   "label": "NetBanking Transaction Details"
+  },
+  {
+   "fieldname": "column_break_szth",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "upi_bank",
+   "fieldtype": "Data",
+   "label": "UPI Bank",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_bumr",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_cyle",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "assessment_year",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Assessment Year",
+   "options": "Fiscal Year",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "transaction_date",
+   "fieldtype": "Date",
+   "label": "Transaction Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_4_digits_of_card",
+   "fieldtype": "Data",
+   "label": "Last 4 digits of card",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_ksbx",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "upi_transaction_no",
+   "fieldtype": "Data",
+   "label": "UPI Transaction No",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_dxms",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "remark",
+   "fieldtype": "Small Text",
+   "label": "Remark",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_rzao",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "collection_status",
+   "fieldtype": "Data",
+   "label": "Collection Status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "mode_of_collection",
+   "fieldtype": "Data",
+   "label": "Mode of Collection",
+   "read_only": 1
+  },
+  {
+   "fieldname": "collection_type",
+   "fieldtype": "Link",
+   "label": "Collection Type",
+   "options": "Trade Demand Type",
+   "read_only": 1
+  },
+  {
+   "fieldname": "collection_amount",
+   "fieldtype": "Currency",
+   "label": "Collection Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_iecm",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "item_fees",
+   "fieldtype": "Currency",
+   "label": "Item Fees",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_mrwm",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "service_charge",
+   "fieldtype": "Currency",
+   "label": "Service Charge",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "penalty",
+   "fieldtype": "Currency",
+   "label": "Penalty",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "form_fees",
+   "fieldtype": "Currency",
+   "label": "Form Fees",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "grand_total",
+   "fieldtype": "Currency",
+   "label": "Grand Total",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_tfbu",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "delete_section_section",
+   "fieldtype": "Section Break",
+   "label": "Delete Section"
+  },
+  {
+   "default": "0",
+   "fieldname": "deleted",
+   "fieldtype": "Check",
+   "label": "Deleted",
+   "read_only": 1
+  },
+  {
+   "fieldname": "deletion_date",
+   "fieldtype": "Datetime",
+   "label": "Deletion Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "delete_reason",
+   "fieldtype": "Small Text",
+   "label": "Delete Reason",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "cashdesk_id.mobile_number",
+   "fieldname": "mobile_number",
+   "fieldtype": "Data",
+   "label": "Mobile"
+  },
+  {
+   "fetch_from": "cashdesk_id.consumer_address",
+   "fieldname": "consumer_address",
+   "fieldtype": "Small Text",
+   "label": "Consumer Address"
+  },
+  {
+   "fieldname": "old_receipt_no",
+   "fieldtype": "Data",
+   "label": "OLD Receipt No",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reference_number",
+   "fieldtype": "Data",
+   "label": "Reference Number",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ward",
+   "fieldtype": "Link",
+   "label": "Ward",
+   "options": "Ward",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "ward.ward_name",
+   "fieldname": "ward_name",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Ward Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "zone",
+   "fieldtype": "Link",
+   "label": "Zone",
+   "options": "Zone",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "zone.zone_name",
+   "fieldname": "zone_name",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Zone Name"
+  },
+  {
+   "default": "Collection",
+   "fieldname": "credit_or_collection_record",
+   "fieldtype": "Select",
+   "label": "Credit / Collection",
+   "options": "Collection\nCredit",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "collection_modified",
+   "fieldtype": "Check",
+   "label": "Collection Modified",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.payment_mode == 'UPI'",
+   "fieldname": "organization_name",
+   "fieldtype": "Data",
+   "label": "Organization Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_aijh",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "trade_type",
+   "fieldtype": "Link",
+   "label": "Trade Type",
+   "options": "Trade Type"
+  },
+  {
+   "fetch_from": "registration_no.owner_name",
+   "fieldname": "firm_owner",
+   "fieldtype": "Data",
+   "label": "Firm Owner"
+  },
+  {
+   "default": "1",
+   "fieldname": "is_system_generated",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Is System Generated",
+   "search_index": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "infrastructure_fees",
+   "fieldtype": "Currency",
+   "label": "Infrastructure Fees",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cheque_clearance_date",
+   "fieldtype": "Date",
+   "label": "Cheque Clearance Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cheque_clearance_by",
+   "fieldtype": "Link",
+   "label": "Cheque Clearance By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_first_collection",
+   "fieldtype": "Check",
+   "label": "Is First Collection",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "section_break_suni",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "arrear_details",
+   "fieldtype": "Table",
+   "label": "Arrear Details",
+   "options": "Trade Cashdesk Arrear"
+  },
+  {
+   "description": "creation date for legacy data",
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Posting Date",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "cashier_id",
+   "fieldtype": "Data",
+   "label": "Cashier Id",
+   "read_only": 1
+  },
+  {
+   "fieldname": "katta_posting_section",
+   "fieldtype": "Section Break",
+   "label": "Katta Posting"
+  },
+  {
+   "fieldname": "katta_collection_user",
+   "fieldtype": "Data",
+   "label": "Katta Collection User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "katta_receipt_date",
+   "fieldtype": "Date",
+   "label": "Katta Receipt Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_ihjc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "katta_receipt_no",
+   "fieldtype": "Int",
+   "label": "Katta Receipt No",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_katta_payment",
+   "fieldtype": "Check",
+   "label": "Is Katta Payment",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_uacb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "katta_book_no",
+   "fieldtype": "Data",
+   "label": "Katta Book No",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-03-09 12:44:09.395419",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "Trade Collection",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade Clerk",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade Bill Collector - Indore",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade Clerk - Chicken/Fish Vendor",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

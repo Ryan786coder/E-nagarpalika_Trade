@@ -1,0 +1,156 @@
+<html>
+<head>
+    <style>      
+        @media print {
+            body {
+                font-family: Arial, sans-serif;
+                margin: 0;
+                padding: 20px;
+                font-size: 12px;
+            }
+            #header {
+                background: #D8BFD8;
+                padding: 10px;
+                text-align: center;
+                margin-bottom: 20px;
+                font-size: 24px;
+                border-radius: 5px;
+            }
+            .table-container {
+                display: flex; /* Enables side-by-side layout */
+                justify-content: space-between; /* Adds space between tables */
+                gap: 20px; /* Space between tables */
+                width: 100%;
+            }
+            .table-wrapper {
+                flex: 1; /* Ensures both tables take equal width */
+                min-width: 45%; /* Adjust the minimum width */
+            }
+            .table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+            .table th, .table td {
+                border: 1px solid #000;
+                text-align: center;
+                padding: 8px;
+                font-size: 12px;
+            }
+            .table th {
+                background-color: #f2f2f2;
+                font-weight: bold;
+            }
+            .table-wrapper {
+                min-width: 0;
+            }
+
+            .table-wrapper.registration {
+                flex: 2; /* 8 parts out of 12 */
+            }
+
+            .table-wrapper.certificate {
+                flex: 0.8; /* 4 parts out of 12 */
+            }
+        }
+        .highlight {
+            background-color: #FFB400;
+        }
+        .clearfix::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+        .ledger-header {
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .logo-cell img {
+            max-width: 60px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+     <table style="width: 100%;">
+        <tr>
+            <th colspan="2" class="ledger-header">
+                <div class="logo-cell">
+                <img src="{{ logo_url }}" alt="Logo">
+                </div>
+            </th>
+        </tr>
+    
+    </table>
+    <p id="header">{{ _('Trade MIS Details Report') }}</p>
+    
+    <div class="clearfix" style="margin-bottom:20px;">
+        <div class="highlight" style="width:20%; float: left;">
+            <p><b>{{ _('Collection Date') }}</b></p>
+        </div>
+        <div style="float: left; width:30%;">
+            <p>{{ from_date }} {{ _('to') }} {{ to_date }}</p>
+        </div>
+    </div>
+
+    {% if title == "collection_summary" %}
+    <div class="table-container">
+        <div class="table-wrapper registration">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th colspan="9" class="text-center">{{ _('Trade New Registration Section') }}</th>
+                    </tr>
+                    <tr>
+                        <th>{{ _('Pending') }}</th>
+                        <th>{{ _('Returned') }}</th>
+                        <th>{{ _('Resubmitted') }}</th>
+                        <th>{{ _('Clerk Approved') }}</th>
+                        <th>{{ _('Clerk Rejected') }}</th>
+                        <th>{{ _('Inspection') }}</th>
+                        <th>{{ _('HOD Approved') }}</th>
+                        <th>{{ _('HOD Rejected') }}</th>
+                        <th>{{ _('Total') }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>{{ transaction.pending_count }}</td>
+                        <td>{{ transaction.returned_count }}</td>
+                        <td>{{ transaction.resubmitted_count }}</td>
+                        <td>{{ transaction.clerk_approved_count }}</td>
+                        <td>{{ transaction.clerk_rejected_count }}</td>
+                        <td>{{ transaction.inspection_count }}</td>
+                        <td>{{ transaction.approved_count }}</td>
+                        <td>{{ transaction.rejected_count }}</td>
+                        <td>{{ transaction.total_count }}</td>
+                    </tr>
+                </tbody>
+            </table>  
+        </div>
+
+        <div class="table-wrapper certificate">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th colspan="2" class="text-center">{{ _('Trade Application Certificate Section') }}</th>
+                    </tr>
+                    <tr>
+                        <th>{{ _('Payment Done') }}</th>
+                        <th>{{ _('Certificate Issued') }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>{{ transaction.payment_done }}</td>
+                        <td>{{ transaction.certificate_issued }}</td>
+                    </tr>
+                </tbody>
+            </table>  
+        </div>
+    </div>
+    {% endif %}
+</body>
+</html>

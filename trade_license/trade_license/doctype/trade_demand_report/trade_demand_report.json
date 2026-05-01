@@ -1,0 +1,104 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-09-30 16:45:45.740336",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "ulb",
+  "total_current_demand",
+  "total_demand",
+  "unpaid_current_amount",
+  "column_break_sddu",
+  "ulb_name",
+  "amount_upto_previous_month",
+  "total_collection",
+  "total_arrear_demand"
+ ],
+ "fields": [
+  {
+   "fieldname": "ulb",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "ULB",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_current_demand",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Total Current Demand",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_demand",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Total Demand",
+   "read_only": 1
+  },
+  {
+   "fieldname": "unpaid_current_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Unpaid Current Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_sddu",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ulb_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "ULB Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amount_upto_previous_month",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Amount Upto Previous Month",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_collection",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Total Collection",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_arrear_demand",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Total Arrear Demand",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-09-30 16:47:49.920744",
+ "modified_by": "Administrator",
+ "module": "Trade License",
+ "name": "Trade Demand Report",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

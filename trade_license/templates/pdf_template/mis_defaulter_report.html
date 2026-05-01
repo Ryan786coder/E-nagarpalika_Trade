@@ -1,0 +1,93 @@
+<html>
+<head>
+    <style>      
+        @media print {
+            body {
+                font-family: Arial, sans-serif;
+                margin: 0;
+                padding: 20px;
+                font-size: 12px;
+            }
+            #header {
+                background: #D8BFD8;
+                padding: 10px;
+                text-align: center;
+                margin-bottom: 20px;
+                font-size: 24px;
+                border-radius: 5px;
+            }
+            .table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 20px;
+            }
+            .table th, .table td {
+                border: 1px solid #000;
+                text-align: center;
+                padding: 8px;
+                font-size: 12px;
+            }
+            .table th {
+                background-color: #f2f2f2;
+                font-weight: bold;
+            }
+        }
+        .highlight {
+            background-color: #FFB400;
+        }
+        .clearfix::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+    </style>
+</head>
+<body>
+    <p id="header">{{ _('Defaulter Trade Report') }}</p>
+    <div class="clearfix" style="margin-bottom:20px;">
+        <div class="highlight" style="width:20%; float: left;">
+            <p><b>{{ _('Report Assessment Year') }}</b></p>
+        </div>
+        <div style="float: left; width:30%;">
+            <p>{{ from_date }} {{ _('to') }} {{ to_date }}</p>
+        </div>
+    </div>
+
+    {% if title == "collection_summary" %}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>{{ _('ULB CODE') }}</th>
+                <th>{{ _('Trade ID') }}</th>
+                <th>{{ _('Consumer Name') }}</th>
+                <th>{{ _('Mobile Number') }}</th>
+                <th>{{ _('Firm Name') }}</th>
+                <th>{{ _('Current Amount') }}</th>
+                <th>{{ _('Penalty') }}</th>
+                <th>{{ _('Arrear Amount') }}</th>
+                <th>{{ _('Total Due Amount') }}</th>
+                <th>{{ _('Ward') }}</th>
+                <th>{{ _('Zone') }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for transaction in transactions %}
+            <tr>
+                <td>{{ transaction.ulb or '' }}</td>
+                <td>{{ transaction.trade_license or '' }}</td>
+                <td>{{ transaction.trader_name or '' }}</td>
+                <td>{{ transaction.mobile or '' }}</td>
+                <td>{{ transaction.firm_name or '' }}</td>
+                <td>{{ transaction.current_amount or '' }}</td>
+                <td>{{ transaction.penalty or '0' }}</td>
+                <td>{{ transaction.arrear_amount or '0' }}</td>
+                <td>{{ transaction.total_amount or '0' }}</td>
+                <td>{{ transaction.ward or '' }}</td>
+                <td>{{ transaction.zone or '' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>  
+    {% endif %}
+</body>
+</html>
